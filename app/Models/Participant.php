@@ -119,11 +119,11 @@ class Participant extends Model
         
         if ($this->status === 'UTAMA') {
             $text = "Assalamu'alaikum wrwb.\n\n"
-                  . "Pendaftaran ananda *{$this->student_name}* untuk workshop *{$eventName}* telah *TERKONFIRMASI SEBAGAI PESERTA UTAMA* ✅\n\n"
-                  . "📌 *Kode Registrasi:* {$this->reg_code}\n"
-                  . "⏰ *Pilihan Sesi:* {$sessionInfo}\n"
-                  . "📅 *Jadwal Acara:* {$eventDate}\n"
-                  . "🎫 *Lihat E-Ticket:* {$ticketUrl}\n\n"
+                  . "Pendaftaran ananda *{$this->student_name}* untuk workshop *{$eventName}* telah *TERKONFIRMASI SEBAGAI PESERTA UTAMA*\n\n"
+                  . "- *Kode Registrasi:* {$this->reg_code}\n"
+                  . "- *Pilihan Sesi:* {$sessionInfo}\n"
+                  . "- *Jadwal Acara:* {$eventDate}\n"
+                  . "- *Lihat E-Ticket:* {$ticketUrl}\n\n"
                   . "Loket Registrasi dan Pembukaan Ruang Multimedia Lantai 1, disamping Pusat Informasi\n"
                   . "dari gerbang masuk tengok kiri.\n\n"
                   . "Sebaiknya hadir 15 menit sebelum acara dimulai agar bisa tepat waktu.\n\n"
@@ -132,9 +132,9 @@ class Participant extends Model
         } elseif ($this->status === 'CADANGAN') {
             $text = "Halo Bapak/Ibu {$this->parent_name},\n\n"
                   . "Terima kasih telah mendaftarkan *{$this->student_name}* untuk workshop *{$eventName}*.\n\n"
-                  . "Saat ini ananda tercatat sebagai *PESERTA CADANGAN (Antrean #{$this->waitlist_order})* untuk *{$sessionInfo}* 📋\n"
-                  . "📌 *Kode Registrasi:* {$this->reg_code}\n"
-                  . "🎫 *Cek Status Antrean:* {$ticketUrl}\n\n"
+                  . "Saat ini ananda tercatat sebagai *PESERTA CADANGAN (Antrean #{$this->waitlist_order})* untuk *{$sessionInfo}*\n"
+                  . "- *Kode Registrasi:* {$this->reg_code}\n"
+                  . "- *Cek Status Antrean:* {$ticketUrl}\n\n"
                   . "Panitia akan menghubungi Anda paling lambat H-2 apabila terdapat peserta utama yang berhalangan hadir.";
         } else {
             $text = "Halo Bapak/Ibu {$this->parent_name},\n\n"
@@ -142,7 +142,7 @@ class Participant extends Model
                   . "Silakan hubungi panitia jika terdapat pertanyaan. Terima kasih.";
         }
 
-        return "https://wa.me/" . $this->formatted_whatsapp . "?text=" . urlencode($text);
+        return "https://wa.me/" . $this->formatted_whatsapp . "?text=" . rawurlencode($text);
     }
 
     /**
@@ -156,18 +156,18 @@ class Participant extends Model
         $groupUrl = Setting::get('whatsapp_group_link', 'https://chat.whatsapp.com');
         $sessionInfo = $this->session_label;
 
-        $text = "🎉 *KABAR GEMBIRA! PROMOSI PESERTA UTAMA*\n\n"
+        $text = "*KABAR GEMBIRA! PROMOSI PESERTA UTAMA*\n\n"
               . "Halo Bapak/Ibu {$this->parent_name},\n"
               . "Kami menginformasikan bahwa kursi utama telah tersedia untuk ananda *{$this->student_name}* dalam kegiatan *{$eventName}*!\n\n"
-              . "Status ananda resmi *DIPROMOSIKAN MENJADI PESERTA UTAMA* ✅\n"
-              . "📌 *Kode Registrasi:* {$this->reg_code}\n"
-              . "⏰ *Jadwal Sesi:* {$sessionInfo}\n"
-              . "📅 *Waktu:* {$eventDate}\n"
-              . "🎫 *E-Ticket Resmi:* {$ticketUrl}\n\n"
+              . "Status ananda resmi *DIPROMOSIKAN MENJADI PESERTA UTAMA*\n"
+              . "- *Kode Registrasi:* {$this->reg_code}\n"
+              . "- *Jadwal Sesi:* {$sessionInfo}\n"
+              . "- *Waktu:* {$eventDate}\n"
+              . "- *E-Ticket Resmi:* {$ticketUrl}\n\n"
               . "Mohon segera bergabung ke Grup WhatsApp Koordinasi Peserta:\n{$groupUrl}\n\n"
               . "Terima kasih dan sampai jumpa!";
 
-        return "https://wa.me/" . $this->formatted_whatsapp . "?text=" . urlencode($text);
+        return "https://wa.me/" . $this->formatted_whatsapp . "?text=" . rawurlencode($text);
     }
 
     /**
