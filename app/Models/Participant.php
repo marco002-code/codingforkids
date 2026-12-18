@@ -118,12 +118,15 @@ class Participant extends Model
         $sessionInfo = $this->session_label;
         
         if ($this->status === 'UTAMA') {
-            $text = "Halo Bapak/Ibu {$this->parent_name},\n\n"
+            $text = "Assalamu'alaikum wrwb.\n\n"
                   . "Pendaftaran ananda *{$this->student_name}* untuk workshop *{$eventName}* telah *TERKONFIRMASI SEBAGAI PESERTA UTAMA* ✅\n\n"
                   . "📌 *Kode Registrasi:* {$this->reg_code}\n"
                   . "⏰ *Pilihan Sesi:* {$sessionInfo}\n"
                   . "📅 *Jadwal Acara:* {$eventDate}\n"
                   . "🎫 *Lihat E-Ticket:* {$ticketUrl}\n\n"
+                  . "Loket Registrasi dan Pembukaan Ruang Multimedia Lantai 1, disamping Pusat Informasi\n"
+                  . "dari gerbang masuk tengok kiri.\n\n"
+                  . "terima kasih,\n\n"
                   . "Mohon simpan tiket ini dan tunjukkan saat registrasi ulang. Sampai jumpa di lokasi acara!";
         } elseif ($this->status === 'CADANGAN') {
             $text = "Halo Bapak/Ibu {$this->parent_name},\n\n"
