@@ -224,12 +224,12 @@
                         <thead class="bg-slate-50 text-slate-700 uppercase tracking-wider font-display font-black border-b-2 border-slate-200">
                             <tr>
                                 <th class="py-3 px-4 w-12 text-center">No</th>
-                                <th class="py-3 px-4">Kode Tiket</th>
+                                <th class="py-3 px-4 whitespace-nowrap">Kode Tiket</th>
                                 <th class="py-3 px-4">Nama Siswa</th>
                                 <th class="py-3 px-4">Asal Sekolah</th>
-                                <th class="py-3 px-4">Pilihan Sesi</th>
-                                <th class="py-3 px-4 text-center">Status</th>
-                                <th class="py-3 px-4 text-center no-print">E-Ticket</th>
+                                <th class="py-3 px-4 whitespace-nowrap">Pilihan Sesi</th>
+                                <th class="py-3 px-4 text-center whitespace-nowrap">Status</th>
+                                <th class="py-3 px-4 text-center whitespace-nowrap no-print">E-Ticket</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-slate-100 font-medium">
@@ -238,30 +238,30 @@
                                     <td class="py-3.5 px-4 text-center font-bold text-slate-400">
                                         {{ $participants->firstItem() + $idx }}
                                     </td>
-                                    <td class="py-3.5 px-4 font-mono font-bold text-blue-950">
+                                    <td class="py-3.5 px-4 font-mono font-bold text-blue-950 whitespace-nowrap">
                                         <span class="inline-block px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-300 font-mono font-black text-xs text-blue-950 tracking-widest shadow-2xs">
                                             {{ $student->reg_code }}
                                         </span>
                                     </td>
                                     <td class="py-3.5 px-4">
                                         <strong class="text-slate-900 font-extrabold text-sm block">{{ $student->student_name }}</strong>
-                                        <span class="text-[11px] text-slate-500">Gender: {{ $student->gender === 'L' ? 'Laki-laki' : 'Perempuan' }}</span>
                                     </td>
                                     <td class="py-3.5 px-4 font-bold text-slate-700">
                                         {{ $student->school_name }}
                                     </td>
-                                    <td class="py-3.5 px-4">
-                                        <span class="inline-block px-2.5 py-1 rounded-lg text-[10px] font-black {{ $student->session === '1' ? 'bg-blue-100 text-blue-800' : 'bg-purple-100 text-purple-800' }}">
+                                    <td class="py-3.5 px-4 whitespace-nowrap">
+                                        <span class="inline-flex items-center whitespace-nowrap px-3 py-1 rounded-lg text-[11px] font-black {{ $student->session === '1' ? 'bg-blue-100 text-blue-800' : 'bg-purple-100 text-purple-800' }}">
                                             Sesi {{ $student->session }} ({{ $student->session_time }})
                                         </span>
                                     </td>
-                                    <td class="py-3.5 px-4 text-center">
-                                        <span class="px-2.5 py-1 rounded-full text-[10px] font-black bg-emerald-100 text-emerald-800 border border-emerald-300">
-                                            ✓ TERPILIH
+                                    <td class="py-3.5 px-4 text-center whitespace-nowrap">
+                                        <span class="inline-flex items-center gap-1 whitespace-nowrap px-3 py-1 rounded-full text-[11px] font-black bg-emerald-100 text-emerald-800 border border-emerald-300">
+                                            <span>✓</span>
+                                            <span>TERPILIH</span>
                                         </span>
                                     </td>
-                                    <td class="py-3.5 px-4 text-center no-print">
-                                        <a href="{{ route('ticket.show', $student->reg_code) }}" class="inline-flex items-center gap-1 px-3 py-1.5 text-[11px] font-black bg-blue-950 text-white rounded-lg hover:bg-blue-900 transition-colors shadow-xs">
+                                    <td class="py-3.5 px-4 text-center whitespace-nowrap no-print">
+                                        <a href="{{ route('ticket.show', $student->reg_code) }}" class="inline-flex items-center gap-1 whitespace-nowrap px-3 py-1.5 text-[11px] font-black bg-blue-950 text-white rounded-lg hover:bg-blue-900 transition-colors shadow-xs">
                                             <span>Buka Tiket</span> &rarr;
                                         </a>
                                     </td>
