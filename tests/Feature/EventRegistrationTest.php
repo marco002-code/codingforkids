@@ -321,7 +321,7 @@ class EventRegistrationTest extends TestCase
             'status' => 'UTAMA',
         ]);
 
-        $response = $this->get(route('ticket.show', $participant->reg_code));
+        $response = $this->get(route('ticket.show', ['reg_code' => $participant->reg_code, 'token' => $participant->ticket_access_token]));
         $response->assertStatus(200);
         $response->assertSee($code);
         $response->assertSee('QR Code Presensi Hari-H');
@@ -979,5 +979,78 @@ class EventRegistrationTest extends TestCase
         // 9. Panitia CANNOT delete other user (403 Forbidden)
         $deleteUserRes = $this->delete(route('admin.users.destroy', $otherPanitia));
         $deleteUserRes->assertStatus(403);
+    }
+
+    public function test_ticket_access_verification_with_4_digits_and_whatsapp_token(): void
+    {
+        $participant = Participant::create([
+            'reg_code' => 'VRF01',
+            'session' => '1',
+            'student_name' => 'Siswa Uji Privasi',
+            'school_name' => 'SD Muhammadiyah 1',
+            'gender' => 'P',
+            'parent_name' => 'Ibu Uji',
+            'whatsapp' => '081299887766',
+            'student_whatsapp' => '089811223344',
+            'status' => 'UTAMA',
+            'terms_agreement' => true,
+            'waitlist_agreement' => true,
+        ]);
+
+        // 1. Public access without session/token shows verification lock screen
+        $lockedRes = $this->get(route('ticket.show', $participant->reg_code));
+        $lockedRes->assertStatus(200);
+        $lockedRes->assertSee('Verifikasi Akses E-Ticket');
+        $lockedRes->assertDontSee('QR Code Presensi Hari-H');
+        $lockedRes->assertDontSee('081299887766');
+
+        // 2. Wrong 4 digits fails and keeps ticket locked
+        $wrongRes = $this->post(route('ticket.verify', $participant->reg_code), [
+            'pin' => '9999',
+        ]);
+        $wrongRes->assertRedirect();
+        $wrongRes->assertSessionHas('pin_error');
+
+        // 3. Last 4 digits of parent's WhatsApp unlocks E-Ticket
+        $parentOk = $this->post(route('ticket.verify', $participant->reg_code), [
+            'pin' => '7766',
+        ]);
+        $parentOk->assertRedirect(route('ticket.show', $participant->reg_code));
+        $unlockedRes = $this->get(route('ticket.show', $participant->reg_code));
+        $unlockedRes->assertStatus(200);
+        $unlockedRes->assertSee('QR Code Presensi Hari-H');
+
+        // 4. Fresh session: last 4 digits of student's WhatsApp also unlocks E-Ticket
+        $this->flushSession();
+        $studentOk = $this->post(route('ticket.verify', $participant->reg_code), [
+            'pin' => '3344',
+        ]);
+        $studentOk->assertRedirect(route('ticket.show', $participant->reg_code));
+        $this->get(route('ticket.show', $participant->reg_code))
+            ->assertStatus(200)
+            ->assertSee('QR Code Presensi Hari-H');
+
+        // 5. Fresh session: WhatsApp token in confirmation URL directly unlocks E-Ticket
+        $this->flushSession();
+        $this->assertStringContainsString(rawurlencode('token=' . $participant->ticket_access_token), $participant->whatsapp_confirmation_url);
+        $tokenRes = $this->get(route('ticket.show', [
+            'reg_code' => $participant->reg_code,
+            'token' => $participant->ticket_access_token,
+        ]));
+        $tokenRes->assertStatus(200);
+        $tokenRes->assertSee('QR Code Presensi Hari-H');
+
+        // 6. Fresh session: logged-in Panitia/Admin bypasses verification
+        $this->flushSession();
+        $panitia = User::create([
+            'name' => 'Panitia Cek Tiket',
+            'email' => 'panitia_tiket@test.com',
+            'password' => bcrypt('password123'),
+            'role' => 'panitia',
+        ]);
+        $this->actingAs($panitia);
+        $this->get(route('ticket.show', $participant->reg_code))
+            ->assertStatus(200)
+            ->assertSee('QR Code Presensi Hari-H');
     }
 }

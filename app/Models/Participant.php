@@ -108,13 +108,44 @@ class Participant extends Model
     }
 
     /**
+     * Deterministic access token for direct WhatsApp E-Ticket links.
+     */
+    public function getTicketAccessTokenAttribute(): string
+    {
+        return substr(hash_hmac('sha256', $this->reg_code . '|' . $this->whatsapp, (string) config('app.key')), 0, 12);
+    }
+
+    /**
+     * Verify whether a 4-digit PIN matches the last 4 digits of parent or student phone number.
+     */
+    public function matchesLast4Phone(string $input): bool
+    {
+        $digits = preg_replace('/[^0-9]/', '', $input);
+        if (strlen($digits) !== 4) {
+            return false;
+        }
+
+        $parentClean = preg_replace('/[^0-9]/', '', (string) $this->whatsapp);
+        if (strlen($parentClean) >= 4 && substr($parentClean, -4) === $digits) {
+            return true;
+        }
+
+        $studentClean = preg_replace('/[^0-9]/', '', (string) $this->student_whatsapp);
+        if (strlen($studentClean) >= 4 && substr($studentClean, -4) === $digits) {
+            return true;
+        }
+
+        return false;
+    }
+
+    /**
      * Generate WhatsApp link with ticket confirmation text.
      */
     public function getWhatsappConfirmationUrlAttribute(): string
     {
         $eventName = Setting::get('event_name', 'Coding for Kids & A.I. for Learning');
         $eventDate = Setting::get('event_date', 'Senin, 21 Desember 2026');
-        $ticketUrl = route('ticket.show', $this->reg_code);
+        $ticketUrl = route('ticket.show', ['reg_code' => $this->reg_code, 'token' => $this->ticket_access_token]);
         $sessionInfo = $this->session_label;
         
         if ($this->status === 'UTAMA') {
@@ -152,7 +183,7 @@ class Participant extends Model
     {
         $eventName = Setting::get('event_name', 'Coding for Kids & A.I. for Learning');
         $eventDate = Setting::get('event_date', 'Senin, 21 Desember 2026');
-        $ticketUrl = route('ticket.show', $this->reg_code);
+        $ticketUrl = route('ticket.show', ['reg_code' => $this->reg_code, 'token' => $this->ticket_access_token]);
         $groupUrl = Setting::get('whatsapp_group_link', 'https://chat.whatsapp.com');
         $sessionInfo = $this->session_label;
 

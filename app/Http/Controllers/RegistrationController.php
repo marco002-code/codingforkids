@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Participant;
 use App\Models\Setting;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 
@@ -99,6 +100,9 @@ class RegistrationController extends Controller
                 ]);
             });
 
+            // Auto-unlock E-Ticket for freshly registered user in this session
+            session(["unlocked_tickets.{$participant->reg_code}" => true]);
+
             // Redirect to E-Ticket page
             $sessionLabel = $participant->session_label;
             $successMessage = $participant->status === 'UTAMA'
@@ -119,16 +123,35 @@ class RegistrationController extends Controller
 
     /**
      * Display the confirmation / E-Ticket page.
+     * Protected by 4-digit parent/student phone verification unless:
+     * - Admin/Panitia is logged in
+     * - Unlocked in current browser session (e.g. just registered or already verified)
+     * - Valid WhatsApp access token query parameter is provided
      */
-    public function showTicket($reg_code)
+    public function showTicket(Request $request, $reg_code)
     {
         $participant = Participant::where('reg_code', $reg_code)->firstOrFail();
 
+        $isUnlocked = Auth::check() || session("unlocked_tickets.{$participant->reg_code}") === true;
+
+        if (!$isUnlocked && $request->filled('token')) {
+            $token = (string) $request->query('token');
+            if (hash_equals($participant->ticket_access_token, $token)) {
+                session(["unlocked_tickets.{$participant->reg_code}" => true]);
+                $isUnlocked = true;
+            }
+        }
+
         $eventName = Setting::get('event_name', 'Coding for Kids and A.I. for Learning');
+        $contactWhatsapp = Setting::get('contact_whatsapp', '081234567890');
+
+        if (!$isUnlocked) {
+            return view('ticket-verify', compact('participant', 'eventName', 'contactWhatsapp'));
+        }
+
         $eventDate = Setting::get('event_date', 'Senin, 21 Desember 2026');
         $eventLocation = Setting::get('event_location', 'Laboratorium Komputer SMP Muhammadiyah 1 Yogyakarta');
         $whatsappGroupLink = Setting::get('whatsapp_group_link', 'https://chat.whatsapp.com');
-        $contactWhatsapp = Setting::get('contact_whatsapp', '081234567890');
         $qrSvg = \App\Services\QrCodeService::svg($participant->reg_code, 200);
 
         return view('ticket', compact(
@@ -140,5 +163,28 @@ class RegistrationController extends Controller
             'whatsappGroupLink',
             'contactWhatsapp'
         ));
+    }
+
+    /**
+     * Verify 4 last digits of parent or student phone number to unlock E-Ticket.
+     */
+    public function verifyTicket(Request $request, $reg_code)
+    {
+        $participant = Participant::where('reg_code', $reg_code)->firstOrFail();
+
+        $request->validate([
+            'pin' => ['required', 'digits:4'],
+        ], [
+            'pin.required' => 'Masukkan 4 digit terakhir nomor HP orang tua atau siswa.',
+            'pin.digits' => 'Harus berupa 4 angka terakhir nomor HP (contoh: 7890).',
+        ]);
+
+        if (!$participant->matchesLast4Phone((string) $request->input('pin'))) {
+            return back()->withInput()->with('pin_error', '4 digit terakhir nomor HP tidak cocok dengan data pendaftaran ananda.');
+        }
+
+        session(["unlocked_tickets.{$participant->reg_code}" => true]);
+
+        return redirect()->route('ticket.show', $participant->reg_code);
     }
 }
