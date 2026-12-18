@@ -619,7 +619,7 @@
         </div>
     </section>
 
-    <!-- Section: Rundown Kegiatan (Tabbed Sesi 1 vs Sesi 2) -->
+    <!-- Section:    Kegiatan (Tabbed Sesi 1 vs Sesi 2) -->
     <section id="rundown" class="scroll-mt-28 py-20 bg-amber-50/60 border-y-4 border-blue-950">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto mb-12">
