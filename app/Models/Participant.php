@@ -126,6 +126,7 @@ class Participant extends Model
                   . "🎫 *Lihat E-Ticket:* {$ticketUrl}\n\n"
                   . "Loket Registrasi dan Pembukaan Ruang Multimedia Lantai 1, disamping Pusat Informasi\n"
                   . "dari gerbang masuk tengok kiri.\n\n"
+                  . "Sebaiknya hadir 15 menit sebelum acara dimulai agar bisa tepat waktu.\n\n"
                   . "terima kasih,\n\n"
                   . "Mohon simpan tiket ini dan tunjukkan saat registrasi ulang. Sampai jumpa di lokasi acara!";
         } elseif ($this->status === 'CADANGAN') {
