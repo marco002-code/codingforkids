@@ -1111,7 +1111,7 @@ class EventRegistrationTest extends TestCase
             ->assertStatus(200)
             ->assertSee('Aisyah Putri Coding')
             ->assertSee('SD Muhammadiyah Sapen')
-            ->assertSee('CERT/CFK-2026/CRT01');
+            ->assertSee('CRT01/PER/III.4.AU.201/O/2026');
 
         $pdfRes = $this->get(route('certificate.download', 'CRT01'));
         $pdfRes->assertStatus(200);

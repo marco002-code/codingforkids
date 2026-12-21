@@ -33,7 +33,7 @@
 
                     <div class="bg-white/10 border border-white/20 rounded-2xl px-4 py-3 text-center shrink-0">
                         <span class="block text-[10px] uppercase tracking-wider text-slate-300 font-bold">No. Sertifikat</span>
-                        <span class="font-mono font-black text-sm text-amber-300">CERT/CFK-2026/{{ $participant->reg_code }}</span>
+                        <span class="font-mono font-black text-sm text-amber-300">{{ $participant->reg_code }}/PER/III.4.AU.201/O/2026</span>
                     </div>
                 </div>
             </div>
