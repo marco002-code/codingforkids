@@ -404,7 +404,7 @@
                         </tr>
                     </table>
 
-                    <div class="cert-number">{{ $participant->reg_code }}/PER/III.4.AU.201/O/2026</div>
+                    <div class="cert-number">365.{{ $participant->reg_code }}/PER/III.4.AU.201/O/2026</div>
 
                     <p class="presented-to">diberikan kepada:</p>
                     <div class="student-name">{{ strtoupper($participant->student_name) }}</div>
@@ -440,7 +440,7 @@
                 </div>
 
                 <div class="bottom-tag">CODING FOR KIDS &amp; A.I. 2026</div>
-                <div class="bottom-code">Kode Peserta: {{ $participant->reg_code }} &bull; {{ $participant->session_label }}</div>
+                <div class="bottom-code">Kode Verifikasi: {{ $participant->reg_code }} &bull; {{ $participant->session_label }}</div>
             </div>
         </div>
     </div>
