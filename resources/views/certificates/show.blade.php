@@ -71,7 +71,7 @@
                             </p>
                             <div class="relative w-52 h-20 flex items-center justify-center my-1">
                                 @if(file_exists(public_path('images/cap-sekolah.png')))
-                                    <img src="{{ asset('images/cap-sekolah.png') }}" alt="Cap Sekolah" class="absolute left-3 -top-2 h-24 w-auto object-contain opacity-90 pointer-events-none">
+                                    <img src="{{ asset('images/cap-sekolah.png') }}" alt="Cap Sekolah" class="absolute -left-2 -top-6 object-contain opacity-90 pointer-events-none" style="width: 3.8cm; height: 3.8cm;">
                                 @endif
                                 @if(file_exists(public_path('images/ttd-kepsek.png')))
                                     <img src="{{ asset('images/ttd-kepsek.png') }}" alt="TTD Kepala Sekolah" class="relative z-10 h-14 w-auto object-contain ml-6 pointer-events-none">

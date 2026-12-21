@@ -137,9 +137,10 @@
         }
         .sign-cap {
             position: absolute;
-            left: 7mm;
-            top: -4mm;
-            height: 26mm;
+            left: 1mm;
+            top: -9mm;
+            width: 38mm;
+            height: 38mm;
             opacity: 0.9;
         }
         .sign-ttd {
