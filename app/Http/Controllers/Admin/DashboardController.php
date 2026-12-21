@@ -720,4 +720,63 @@ class DashboardController extends Controller
 
         return back()->with('success', $msg);
     }
+
+    /**
+     * List of attended participants eligible for certificate printing/downloading.
+     */
+    public function certificates(Request $request)
+    {
+        $sessionFilter = $request->query('session', '');
+        $search = trim((string) $request->query('search', ''));
+
+        $s1Name = Setting::get('session_1_name', 'Sesi 1 (Pagi)');
+        $s2Name = Setting::get('session_2_name', 'Sesi 2 (Siang)');
+
+        $totalAttended = Participant::where('is_attended', true)->where('status', '!=', 'DIBATALKAN')->count();
+        $s1Attended = Participant::session('1')->where('is_attended', true)->where('status', '!=', 'DIBATALKAN')->count();
+        $s2Attended = Participant::session('2')->where('is_attended', true)->where('status', '!=', 'DIBATALKAN')->count();
+
+        $query = Participant::where('is_attended', true)
+            ->where('status', '!=', 'DIBATALKAN');
+
+        if ($sessionFilter && in_array($sessionFilter, ['1', '2'])) {
+            $query->where('session', $sessionFilter);
+        }
+
+        if ($search !== '') {
+            $query->where(function ($q) use ($search) {
+                $q->where('reg_code', 'LIKE', "%{$search}%")
+                  ->orWhere('student_name', 'LIKE', "%{$search}%")
+                  ->orWhere('school_name', 'LIKE', "%{$search}%");
+            });
+        }
+
+        $participants = $query->orderBy('attended_at', 'desc')
+            ->orderBy('student_name', 'asc')
+            ->paginate(25)
+            ->withQueryString();
+
+        return view('admin.certificates', compact(
+            'participants',
+            'sessionFilter',
+            'search',
+            's1Name',
+            's2Name',
+            'totalAttended',
+            's1Attended',
+            's2Attended'
+        ));
+    }
+
+    /**
+     * Download PDF certificate for an attended participant from admin panel.
+     */
+    public function downloadCertificate(Participant $participant)
+    {
+        if ($participant->status === 'DIBATALKAN' || !$participant->is_attended) {
+            return back()->with('error', "Peserta {$participant->student_name} ({$participant->reg_code}) belum tercatat hadir sehingga sertifikat belum dapat dicetak.");
+        }
+
+        return \App\Http\Controllers\CertificateController::buildPdfResponse($participant);
+    }
 }

@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\RegistrationController;
+use App\Http\Controllers\CertificateController;
 use App\Http\Controllers\Admin\AuthController as AdminAuthController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
@@ -18,6 +19,10 @@ Route::post('/register', [RegistrationController::class, 'store'])->name('regist
 Route::get('/ticket/{reg_code}', [RegistrationController::class, 'showTicket'])->name('ticket.show');
 Route::post('/ticket/{reg_code}/verify', [RegistrationController::class, 'verifyTicket'])->name('ticket.verify');
 Route::post('/check-ticket', [HomeController::class, 'checkTicket'])->name('ticket.check');
+Route::get('/klaim-sertifikat', [CertificateController::class, 'claim'])->name('certificate.claim');
+Route::post('/klaim-sertifikat', [CertificateController::class, 'verify'])->name('certificate.verify');
+Route::get('/sertifikat/{reg_code}', [CertificateController::class, 'show'])->name('certificate.show');
+Route::get('/sertifikat/{reg_code}/pdf', [CertificateController::class, 'download'])->name('certificate.download');
 
 /*
 |--------------------------------------------------------------------------
@@ -42,6 +47,8 @@ Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () 
     Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
     Route::get('/participants', [AdminDashboardController::class, 'participants'])->name('participants');
     Route::get('/attendance', [AdminDashboardController::class, 'attendance'])->name('attendance');
+    Route::get('/certificates', [AdminDashboardController::class, 'certificates'])->name('certificates');
+    Route::get('/certificates/{participant}/download', [AdminDashboardController::class, 'downloadCertificate'])->name('certificates.download');
     Route::post('/participants/{participant}/promote', [AdminDashboardController::class, 'promote'])->name('participants.promote');
     Route::post('/participants/{participant}/cancel', [AdminDashboardController::class, 'cancel'])->name('participants.cancel');
     Route::post('/participants/{participant}/restore', [AdminDashboardController::class, 'restore'])->name('participants.restore');

@@ -1053,4 +1053,87 @@ class EventRegistrationTest extends TestCase
             ->assertStatus(200)
             ->assertSee('QR Code Presensi Hari-H');
     }
+
+    public function test_attended_participant_certificate_list_and_public_pdf_claim(): void
+    {
+        $attended = Participant::create([
+            'reg_code' => 'CRT01',
+            'session' => '1',
+            'student_name' => 'Aisyah Putri Coding',
+            'school_name' => 'SD Muhammadiyah Sapen',
+            'gender' => 'P',
+            'parent_name' => 'Ibu Aisyah',
+            'whatsapp' => '081234560001',
+            'status' => 'UTAMA',
+            'is_attended' => true,
+            'attended_at' => now(),
+            'terms_agreement' => true,
+            'waitlist_agreement' => true,
+        ]);
+
+        $unattended = Participant::create([
+            'reg_code' => 'CRT02',
+            'session' => '2',
+            'student_name' => 'Bima Belum Hadir',
+            'school_name' => 'SD Negeri 2',
+            'gender' => 'L',
+            'parent_name' => 'Pak Bima',
+            'whatsapp' => '081234560002',
+            'status' => 'UTAMA',
+            'is_attended' => false,
+            'terms_agreement' => true,
+            'waitlist_agreement' => true,
+        ]);
+
+        // 1. Public claim page loads
+        $this->get(route('certificate.claim'))
+            ->assertStatus(200)
+            ->assertSee('Klaim Sertifikat Workshop');
+
+        // 2. Non-existent code fails
+        $this->post(route('certificate.verify'), ['reg_code' => 'XXXXX'])
+            ->assertRedirect()
+            ->assertSessionHas('claim_error');
+
+        // 3. Unattended participant cannot claim certificate
+        $this->post(route('certificate.verify'), ['reg_code' => 'crt02'])
+            ->assertRedirect()
+            ->assertSessionHas('claim_error');
+
+        $this->get(route('certificate.download', 'CRT02'))
+            ->assertRedirect();
+
+        // 4. Attended participant can claim and download PDF with their name
+        $this->post(route('certificate.verify'), ['reg_code' => 'crt01'])
+            ->assertRedirect(route('certificate.show', 'CRT01'));
+
+        $this->get(route('certificate.show', 'CRT01'))
+            ->assertStatus(200)
+            ->assertSee('Aisyah Putri Coding')
+            ->assertSee('SD Muhammadiyah Sapen')
+            ->assertSee('CERT/CFK-2026/CRT01');
+
+        $pdfRes = $this->get(route('certificate.download', 'CRT01'));
+        $pdfRes->assertStatus(200);
+        $this->assertStringContainsString('application/pdf', (string) $pdfRes->headers->get('content-type'));
+
+        // 5. Admin / Panitia sees attended participant in certificate list and can download PDF
+        $panitia = User::create([
+            'name' => 'Panitia Sertifikat',
+            'email' => 'panitia_cert@test.com',
+            'password' => bcrypt('password123'),
+            'role' => 'panitia',
+        ]);
+        $this->actingAs($panitia);
+
+        $listRes = $this->get(route('admin.certificates'));
+        $listRes->assertStatus(200);
+        $listRes->assertSee('Aisyah Putri Coding');
+        $listRes->assertSee('CRT01');
+        $listRes->assertDontSee('Bima Belum Hadir');
+
+        $adminPdfRes = $this->get(route('admin.certificates.download', $attended));
+        $adminPdfRes->assertStatus(200);
+        $this->assertStringContainsString('application/pdf', (string) $adminPdfRes->headers->get('content-type'));
+    }
 }

@@ -124,6 +124,12 @@
             </a>
 
             <div class="flex items-center gap-2">
+                @if($participant->is_attended && $participant->status !== 'DIBATALKAN')
+                    <a href="{{ route('certificate.show', $participant->reg_code) }}" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-black text-amber-950 bg-amber-300 hover:bg-amber-400 rounded-xl shadow-xs transition-all border border-amber-500">
+                        <span>🎓 Klaim Sertifikat (PDF)</span>
+                    </a>
+                @endif
+
                 <!-- Button Simpan JPG -->
                 <button type="button" id="btnDownloadJpg" onclick="downloadTicketJpg()" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-black text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl shadow-xs transition-all">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>

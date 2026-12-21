@@ -351,6 +351,9 @@
                     <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
                     Peserta Terpilih
                 </a>
+                <a href="{{ route('certificate.claim') }}" class="hover:text-amber-600 transition-colors whitespace-nowrap inline-flex items-center gap-1 px-3 py-1 rounded-full bg-amber-50 text-amber-900 border border-amber-300 font-extrabold text-xs shadow-xs hover:bg-amber-100">
+                    🎓 Sertifikat
+                </a>
             </nav>
 
             <!-- Right Actions Area: Identical Size for Cek Sesi & Daftar -->
@@ -411,6 +414,9 @@
             </a>
             <a href="{{ route('participants.selected') }}" onclick="toggleMobileMenu()" class="block py-2.5 px-3 rounded-xl text-sm font-extrabold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300">
                 🏆 Daftar Peserta Terpilih
+            </a>
+            <a href="{{ route('certificate.claim') }}" onclick="toggleMobileMenu()" class="block py-2.5 px-3 rounded-xl text-sm font-extrabold text-amber-900 bg-amber-50 hover:bg-amber-100 border border-amber-300">
+                🎓 Klaim Sertifikat (PDF)
             </a>
         </div>
     </header>
