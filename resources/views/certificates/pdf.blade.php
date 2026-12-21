@@ -102,23 +102,23 @@
             margin: 0;
         }
         .sign-space {
-            height: 22mm;
+            height: 23mm;
             position: relative;
             margin: 1mm auto;
             width: 80mm;
         }
         .sign-cap {
             position: absolute;
-            left: 8mm;
-            top: -4mm;
-            height: 28mm;
-            opacity: 0.92;
+            left: 4mm;
+            top: -5mm;
+            height: 30mm;
+            opacity: 0.9;
         }
         .sign-ttd {
             position: absolute;
-            left: 22mm;
-            top: 0;
-            height: 21mm;
+            left: 15mm;
+            top: 2mm;
+            height: 20mm;
         }
         .sign-name {
             font-size: 11.5pt;

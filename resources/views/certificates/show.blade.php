@@ -59,6 +59,21 @@
                     <p class="text-xs text-slate-600 max-w-xl mx-auto leading-relaxed">
                         sebagai Peserta dalam agenda <strong>&ldquo;{{ $eventName }}&rdquo;</strong> yang diselenggarakan SMP Muhammadiyah 1 Yogyakarta pada <strong>{{ $eventDate }}</strong>.
                     </p>
+                    <div class="pt-3 flex flex-col items-center">
+                        <p class="text-[11px] text-slate-700 font-semibold leading-snug">
+                            Mengetahui Kepala Sekolah<br>SMP Muhammadiyah 1 Yogyakarta
+                        </p>
+                        <div class="relative w-52 h-20 flex items-center justify-center my-1">
+                            @if(file_exists(public_path('images/cap-sekolah.png')))
+                                <img src="{{ asset('images/cap-sekolah.png') }}" alt="Cap Sekolah" class="absolute left-3 -top-2 h-24 w-auto object-contain opacity-90 pointer-events-none">
+                            @endif
+                            @if(file_exists(public_path('images/ttd-kepsek.png')))
+                                <img src="{{ asset('images/ttd-kepsek.png') }}" alt="TTD Kepala Sekolah" class="relative z-10 h-14 w-auto object-contain ml-6 pointer-events-none">
+                            @endif
+                        </div>
+                        <p class="text-xs font-extrabold text-blue-950">Suwahono, S.Pd.</p>
+                        <p class="text-[11px] text-slate-600">NBM. 960.434</p>
+                    </div>
                     <div class="pt-2 text-[11px] text-slate-500 font-medium">
                         Tercatat hadir pada: <strong>{{ $participant->attended_at ? $participant->attended_at->format('d M Y, H:i') . ' WIB' : $eventDate }}</strong>
                     </div>
