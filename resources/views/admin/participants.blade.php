@@ -215,8 +215,8 @@
                                             {{ $p->is_attended ? '✓ Hadir' : '○ Belum Hadir' }}
                                         </button>
                                     </form>
-                                    @if($p->attended_at)
-                                        <span class="text-[10px] text-slate-400 block mt-0.5">{{ $p->attended_at->format('H:i') }} WIB</span>
+                                    @if($p->is_attended)
+                                        <span class="text-[10px] text-slate-400 block mt-0.5">{{ $p->session_time }}</span>
                                     @endif
                                 @else
                                     <span class="text-slate-300 text-xs">-</span>

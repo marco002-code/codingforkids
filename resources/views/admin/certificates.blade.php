@@ -113,7 +113,7 @@
                             <th class="py-3.5 px-4 whitespace-nowrap">Kode Unik</th>
                             <th class="py-3.5 px-4">Nama Siswa &amp; Sekolah</th>
                             <th class="py-3.5 px-4 whitespace-nowrap">Sesi</th>
-                            <th class="py-3.5 px-4 whitespace-nowrap">Waktu Hadir</th>
+                            <th class="py-3.5 px-4 whitespace-nowrap">Jam Kehadiran (Sesi)</th>
                             <th class="py-3.5 px-4 text-right whitespace-nowrap">Cetak / Unduh PDF</th>
                         </tr>
                     </thead>
@@ -137,8 +137,8 @@
                                         Sesi {{ $p->session }}
                                     </span>
                                 </td>
-                                <td class="py-3.5 px-4 whitespace-nowrap text-slate-600 text-[11px]">
-                                    {{ $p->attended_at ? $p->attended_at->format('d M Y, H:i') . ' WIB' : '-' }}
+                                <td class="py-3.5 px-4 whitespace-nowrap text-slate-600 text-[11px] font-semibold">
+                                    {{ $p->session_time }}
                                 </td>
                                 <td class="py-3.5 px-4 text-right whitespace-nowrap">
                                     <div class="inline-flex items-center gap-1.5">

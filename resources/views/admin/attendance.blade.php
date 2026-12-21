@@ -150,7 +150,7 @@
                         </div>
                     </div>
                     <span class="text-[10px] font-bold text-emerald-700 bg-emerald-100 px-2 py-1 rounded-lg shrink-0">
-                        {{ $recent->attended_at ? $recent->attended_at->format('H:i') : '-' }} WIB
+                        {{ $recent->session_time }}
                     </span>
                 </div>
             @endforeach
@@ -283,9 +283,9 @@
                                         {{ $p->is_attended ? '✓ Hadir' : '○ Belum Hadir' }}
                                     </button>
                                 </form>
-                                @if($p->attended_at)
+                                @if($p->is_attended)
                                     <span class="text-[10px] text-emerald-700 font-bold block mt-1">
-                                        {{ $p->attended_at->format('H:i') }} WIB
+                                        {{ $p->session_time }}
                                     </span>
                                 @endif
                             </td>

@@ -548,7 +548,7 @@ class DashboardController extends Controller
                     $p->whatsapp,
                     $p->email ?? '-',
                     $p->is_attended ? 'HADIR' : 'BELUM',
-                    $p->attended_at ? $p->attended_at->format('d/m/Y H:i') : '-',
+                    $p->is_attended ? $p->session_time : '-',
                     $p->created_at->format('d/m/Y H:i:s'),
                     $p->cancellation_reason ?? $p->notes ?? '-',
                 ]);

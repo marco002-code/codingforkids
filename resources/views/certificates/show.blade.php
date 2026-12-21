@@ -81,7 +81,7 @@
                             <p class="text-[11px] text-slate-600">NBM. 960.434</p>
                         </div>
                         <div class="pt-1 text-[10px] text-slate-500 font-medium">
-                            Kode Verifikasi: <strong>{{ $participant->reg_code }}</strong> &bull; Hadir: {{ $participant->attended_at ? $participant->attended_at->format('d M Y, H:i') . ' WIB' : $eventDate }}
+                            Kode Verifikasi: <strong>{{ $participant->reg_code }}</strong> &bull; {{ $participant->session_label }}
                         </div>
                     </div>
                 </div>
