@@ -37,139 +37,140 @@
         }
         .logo-left {
             position: absolute;
-            top: 5mm;
-            left: 6mm;
+            top: 3.5mm;
+            left: 5mm;
             z-index: 5;
         }
         .logo-left img {
-            height: 15mm;
+            height: 20mm;
         }
         .logo-right {
             position: absolute;
-            top: 3.5mm;
+            top: 2.5mm;
             right: 6mm;
             z-index: 5;
         }
         .logo-right img {
-            height: 18mm;
+            height: 23mm;
         }
         .content-box {
             position: absolute;
-            top: 37mm;
-            left: 36mm;
-            right: 36mm;
+            top: 38mm;
+            left: 38mm;
+            right: 38mm;
             z-index: 4;
             text-align: center;
         }
         .title {
-            font-size: 34pt;
+            font-size: 32pt;
             font-weight: bold;
             color: #0b2347;
             letter-spacing: 4px;
             margin: 0;
-            line-height: 1.05;
+            line-height: 1;
             text-transform: uppercase;
         }
         .title-line {
-            width: 66mm;
-            height: 1.2mm;
+            width: 64mm;
+            height: 1mm;
             background-color: #f59e0b;
-            margin: 2mm auto 2.5mm auto;
+            margin: 1.5mm auto 1.5mm auto;
             border-radius: 1mm;
         }
         .cert-number {
-            font-size: 9.5pt;
+            font-size: 9pt;
             color: #0b2347;
             font-weight: bold;
-            margin: 0 0 6mm 0;
+            margin: 0 0 4.5mm 0;
             letter-spacing: 0.6px;
         }
         .presented-to {
-            font-size: 11.5pt;
+            font-size: 11pt;
             color: #334155;
-            margin: 0 0 2.5mm 0;
+            margin: 0 0 1.5mm 0;
         }
         .student-name {
             font-family: DejaVu Serif, Georgia, serif;
-            font-size: 24pt;
+            font-size: 22pt;
             font-weight: bold;
             color: #0b2347;
-            margin: 0 0 1.5mm 0;
+            margin: 0 0 1mm 0;
             text-transform: uppercase;
             letter-spacing: 0.5px;
+            line-height: 1.15;
         }
         .name-underline {
             width: 145mm;
-            margin: 0 auto 2mm auto;
+            margin: 0 auto 1.5mm auto;
             border-top: 1.5px solid #f59e0b;
         }
         .school-name {
-            font-size: 12pt;
+            font-size: 11.5pt;
             font-weight: bold;
             color: #334155;
-            margin: 0 0 6mm 0;
+            margin: 0 0 4.5mm 0;
             text-transform: uppercase;
             letter-spacing: 0.4px;
         }
         .description {
-            font-size: 11.2pt;
-            line-height: 1.55;
+            font-size: 10.5pt;
+            line-height: 1.48;
             color: #1e293b;
             width: 212mm;
-            margin: 0 auto 6mm auto;
+            margin: 0 auto 4.5mm auto;
         }
         .signature-block {
-            margin-top: 2mm;
+            margin-top: 1mm;
             text-align: center;
         }
         .sign-title {
-            font-size: 11pt;
+            font-size: 10.5pt;
             color: #0b2347;
-            line-height: 1.38;
+            line-height: 1.32;
             margin: 0;
         }
         .sign-space {
-            height: 23mm;
+            height: 20mm;
             position: relative;
-            margin: 1mm auto;
+            margin: 0.5mm auto;
             width: 82mm;
         }
         .sign-cap {
             position: absolute;
-            left: 5mm;
-            top: -5mm;
-            height: 30mm;
+            left: 7mm;
+            top: -4mm;
+            height: 26mm;
             opacity: 0.9;
         }
         .sign-ttd {
             position: absolute;
-            left: 16mm;
-            top: 2mm;
-            height: 20mm;
+            left: 17mm;
+            top: 1.5mm;
+            height: 17.5mm;
         }
         .sign-name {
-            font-size: 11.5pt;
+            font-size: 11pt;
             font-weight: bold;
             color: #0b2347;
             margin: 0;
         }
         .sign-nbm {
-            font-size: 10.5pt;
+            font-size: 10pt;
             color: #1e293b;
             margin: 0.5mm 0 0 0;
         }
         .bottom-verify {
             position: absolute;
-            bottom: 31mm;
-            right: 39mm;
+            bottom: 39mm;
+            right: 40mm;
             font-size: 7.5pt;
             color: #64748b;
             z-index: 5;
         }
         .bottom-event {
             position: absolute;
-            bottom: 31mm;
-            left: 39mm;
+            bottom: 39mm;
+            left: 40mm;
             font-size: 7.5pt;
             color: #b45309;
             font-weight: bold;
