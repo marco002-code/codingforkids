@@ -216,9 +216,7 @@
 
             <p class="description">
                 sebagai Peserta dalam agenda <strong>&ldquo;{{ $eventName }}&rdquo;</strong>
-                @if(!empty($eventTagline))
-                    ({{ $eventTagline }})
-                @endif
+                (Belajar Block Programming, Pemanfaatan A.I. &amp; Keamanan Digital untuk Siswa SD)
                 yang diselenggarakan SMP Muhammadiyah 1 Yogyakarta pada {{ $eventDate }}.
             </p>
 

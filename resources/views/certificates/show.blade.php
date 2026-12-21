@@ -63,7 +63,7 @@
                             {{ $participant->school_name }}
                         </p>
                         <p class="text-xs text-slate-700 max-w-lg mx-auto leading-relaxed">
-                            sebagai Peserta dalam agenda <strong>&ldquo;{{ $eventName }}&rdquo;</strong> yang diselenggarakan SMP Muhammadiyah 1 Yogyakarta pada <strong>{{ $eventDate }}</strong>.
+                            sebagai Peserta dalam agenda <strong>&ldquo;{{ $eventName }}&rdquo;</strong> (Belajar Block Programming, Pemanfaatan A.I. &amp; Keamanan Digital untuk Siswa SD) yang diselenggarakan SMP Muhammadiyah 1 Yogyakarta pada <strong>{{ $eventDate }}</strong>.
                         </p>
                         <div class="pt-2 flex flex-col items-center">
                             <p class="text-[11px] text-slate-700 font-semibold leading-snug">
