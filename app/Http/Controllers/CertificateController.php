@@ -109,11 +109,14 @@ class CertificateController extends Controller
     public static function buildPdfResponse(Participant $participant)
     {
         $eventName = Setting::get('event_name', 'Coding for Kids and A.I. for Learning');
+        $eventTagline = Setting::get('event_tagline', 'Belajar Block Programming, Pemanfaatan A.I. & Keamanan Digital');
         $eventDate = Setting::get('event_date', 'Senin, 21 Desember 2026');
         $eventLocation = Setting::get('event_location', 'SMP Muhammadiyah 1 Yogyakarta');
 
         $logoMuhiPath = public_path('images/logo-muhijunior-iss.png');
         $logoSmpPath = public_path('images/logo-smp-muh1.png');
+        $ttdPath = public_path('images/ttd-kepsek.png');
+        $capPath = public_path('images/cap-sekolah.png');
 
         $hasGd = extension_loaded('gd');
         $logoMuhiBase64 = ($hasGd && file_exists($logoMuhiPath))
@@ -122,14 +125,23 @@ class CertificateController extends Controller
         $logoSmpBase64 = ($hasGd && file_exists($logoSmpPath))
             ? 'data:image/png;base64,' . base64_encode(file_get_contents($logoSmpPath))
             : null;
+        $ttdBase64 = ($hasGd && file_exists($ttdPath))
+            ? 'data:image/png;base64,' . base64_encode(file_get_contents($ttdPath))
+            : null;
+        $capBase64 = ($hasGd && file_exists($capPath))
+            ? 'data:image/png;base64,' . base64_encode(file_get_contents($capPath))
+            : null;
 
         $pdf = Pdf::loadView('certificates.pdf', compact(
             'participant',
             'eventName',
+            'eventTagline',
             'eventDate',
             'eventLocation',
             'logoMuhiBase64',
-            'logoSmpBase64'
+            'logoSmpBase64',
+            'ttdBase64',
+            'capBase64'
         ))->setPaper('a4', 'landscape');
 
         $filename = 'Sertifikat-' . $participant->reg_code . '-' . Str::slug($participant->student_name) . '.pdf';

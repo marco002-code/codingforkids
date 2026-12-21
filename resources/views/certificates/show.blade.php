@@ -57,7 +57,7 @@
                         {{ $participant->school_name }}
                     </p>
                     <p class="text-xs text-slate-600 max-w-xl mx-auto leading-relaxed">
-                        Telah berpartisipasi aktif dalam kegiatan workshop <strong>{{ $eventName }}</strong> pada <strong>{{ $eventDate }}</strong> di <strong>{{ $eventLocation }}</strong>.
+                        sebagai Peserta dalam agenda <strong>&ldquo;{{ $eventName }}&rdquo;</strong> yang diselenggarakan SMP Muhammadiyah 1 Yogyakarta pada <strong>{{ $eventDate }}</strong>.
                     </p>
                     <div class="pt-2 text-[11px] text-slate-500 font-medium">
                         Tercatat hadir pada: <strong>{{ $participant->attended_at ? $participant->attended_at->format('d M Y, H:i') . ' WIB' : $eventDate }}</strong>

@@ -1116,6 +1116,8 @@ class EventRegistrationTest extends TestCase
         $pdfRes = $this->get(route('certificate.download', 'CRT01'));
         $pdfRes->assertStatus(200);
         $this->assertStringContainsString('application/pdf', (string) $pdfRes->headers->get('content-type'));
+        $pdfBytes = $pdfRes->getContent();
+        $this->assertEquals(1, preg_match_all('/\/Type\s*\/Page\b/', $pdfBytes), 'Certificate PDF must be exactly 1 A4 page');
 
         // 5. Admin / Panitia sees attended participant in certificate list and can download PDF
         $panitia = User::create([

@@ -11,259 +11,195 @@
         * {
             box-sizing: border-box;
         }
-        body {
+        html, body {
             margin: 0;
             padding: 0;
+            width: 297mm;
+            height: 209mm;
+            overflow: hidden;
             font-family: DejaVu Sans, sans-serif;
             color: #0b2347;
-            background: #ffffff;
+            background-color: #fcc935;
         }
-        .page {
+        .outer-canvas {
             width: 297mm;
-            height: 210mm;
-            padding: 12mm;
+            height: 209mm;
+            background-color: #fcc935;
             position: relative;
-            background: #ffffff;
+            overflow: hidden;
         }
-        .outer-border {
-            width: 100%;
-            height: 100%;
-            border: 5px solid #0b2347;
-            padding: 4mm;
-            position: relative;
-        }
-        .inner-border {
-            width: 100%;
-            height: 100%;
-            border: 2px solid #f59e0b;
-            padding: 10mm 16mm;
-            position: relative;
-            background-color: #fffdf7;
-        }
-        .corner-tl {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 22mm;
-            height: 22mm;
-            border-top: 8px solid #f59e0b;
-            border-left: 8px solid #f59e0b;
-        }
-        .corner-tr {
-            position: absolute;
-            top: 0;
-            right: 0;
-            width: 22mm;
-            height: 22mm;
-            border-top: 8px solid #f59e0b;
-            border-right: 8px solid #f59e0b;
-        }
-        .corner-bl {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 22mm;
-            height: 22mm;
-            border-bottom: 8px solid #f59e0b;
-            border-left: 8px solid #f59e0b;
-        }
-        .corner-br {
-            position: absolute;
-            bottom: 0;
-            right: 0;
-            width: 22mm;
-            height: 22mm;
-            border-bottom: 8px solid #f59e0b;
-            border-right: 8px solid #f59e0b;
-        }
-        .header-table {
+        .top-logos {
             width: 100%;
             border-collapse: collapse;
-            margin-bottom: 5mm;
+            padding: 6mm 10mm 0 10mm;
         }
-        .header-logos img {
-            height: 14mm;
-            margin-right: 4mm;
+        .top-logos td {
+            padding: 5mm 8mm 2mm 8mm;
             vertical-align: middle;
         }
-        .cert-number {
-            text-align: right;
-            font-size: 9pt;
-            color: #475569;
-            font-weight: bold;
-        }
-        .cert-badge {
-            display: inline-block;
-            background-color: #0b2347;
-            color: #fbb017;
-            font-size: 9pt;
-            font-weight: bold;
-            letter-spacing: 2px;
-            padding: 2mm 6mm;
-            border-radius: 4mm;
-            text-transform: uppercase;
-            margin-bottom: 3mm;
-        }
-        .center {
+        .white-card {
+            margin: 0 14mm;
+            background-color: #ffffff;
+            border-radius: 10mm;
+            border: 2px solid #f59e0b;
+            padding: 7mm 16mm 6mm 16mm;
             text-align: center;
+            height: 162mm;
+            position: relative;
         }
         .title {
-            font-size: 28pt;
+            font-size: 30pt;
             font-weight: bold;
             color: #0b2347;
-            letter-spacing: 2px;
+            letter-spacing: 3px;
             margin: 0;
+            line-height: 1.05;
             text-transform: uppercase;
         }
-        .subtitle {
-            font-size: 11pt;
-            color: #b45309;
-            font-weight: bold;
-            letter-spacing: 3px;
-            margin: 1mm 0 5mm 0;
-            text-transform: uppercase;
+        .cert-number {
+            font-size: 9pt;
+            color: #334155;
+            margin: 1.5mm 0 4.5mm 0;
+            letter-spacing: 0.5px;
         }
         .presented-to {
-            font-size: 11pt;
-            color: #475569;
-            margin: 0 0 2mm 0;
+            font-size: 11.5pt;
+            color: #1e293b;
+            margin: 0 0 3mm 0;
         }
         .student-name {
-            font-size: 25pt;
+            font-family: DejaVu Serif, Georgia, serif;
+            font-size: 23pt;
             font-weight: bold;
             color: #0b2347;
-            margin: 0 auto 2mm auto;
-            padding: 0 10mm 2mm 10mm;
-            border-bottom: 2px solid #f59e0b;
-            display: inline-block;
-            min-width: 150mm;
+            margin: 0 0 1.5mm 0;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
         .school-name {
             font-size: 12pt;
-            font-weight: bold;
-            color: #334155;
-            margin: 2mm 0 5mm 0;
+            font-weight: normal;
+            color: #1e293b;
+            margin: 0 0 5mm 0;
+            text-transform: uppercase;
         }
         .description {
-            font-size: 10.5pt;
+            font-size: 11.5pt;
             line-height: 1.55;
             color: #1e293b;
-            max-width: 220mm;
-            margin: 0 auto 7mm auto;
+            width: 218mm;
+            margin: 0 auto 6mm auto;
         }
-        .footer-table {
-            width: 100%;
-            border-collapse: collapse;
+        .signature-block {
             margin-top: 4mm;
-        }
-        .footer-table td {
-            vertical-align: bottom;
-            width: 33.33%;
-        }
-        .sign-box {
             text-align: center;
-            font-size: 9.5pt;
-            color: #1e293b;
+            position: relative;
         }
-        .sign-line {
-            width: 55mm;
-            border-top: 1.5px solid #0b2347;
-            margin: 14mm auto 1.5mm auto;
-        }
-        .verify-box {
-            text-align: center;
-            font-size: 8.5pt;
-            color: #475569;
-        }
-        .verify-pill {
-            display: inline-block;
-            background: #fef3c7;
-            border: 1px solid #f59e0b;
+        .sign-title {
+            font-size: 11pt;
             color: #0b2347;
-            padding: 1.5mm 4mm;
-            border-radius: 2mm;
+            line-height: 1.4;
+            margin: 0;
+        }
+        .sign-space {
+            height: 22mm;
+            position: relative;
+            margin: 1mm auto;
+            width: 80mm;
+        }
+        .sign-cap {
+            position: absolute;
+            left: 8mm;
+            top: -4mm;
+            height: 28mm;
+            opacity: 0.92;
+        }
+        .sign-ttd {
+            position: absolute;
+            left: 22mm;
+            top: 0;
+            height: 21mm;
+        }
+        .sign-name {
+            font-size: 11.5pt;
             font-weight: bold;
-            font-size: 9pt;
-            margin-top: 1mm;
+            color: #0b2347;
+            margin: 0;
+        }
+        .sign-nbm {
+            font-size: 10.5pt;
+            color: #1e293b;
+            margin: 0.5mm 0 0 0;
+        }
+        .bottom-code {
+            position: absolute;
+            bottom: 4mm;
+            right: 8mm;
+            font-size: 7.5pt;
+            color: #64748b;
         }
     </style>
 </head>
 <body>
-    <div class="page">
-        <div class="outer-border">
-            <div class="inner-border">
-                <div class="corner-tl"></div>
-                <div class="corner-tr"></div>
-                <div class="corner-bl"></div>
-                <div class="corner-br"></div>
+    <div class="outer-canvas">
+        <!-- Top Logos Header -->
+        <table class="top-logos">
+            <tr>
+                <td style="text-align: left;">
+                    @if($logoMuhiBase64)
+                        <img src="{{ $logoMuhiBase64 }}" alt="Muhijunior ISS" style="height: 13mm;">
+                    @else
+                        <span style="font-size: 11pt; font-weight: bold; color: #0b2347;">MUHIJUNIOR ISS</span>
+                    @endif
+                </td>
+                <td style="text-align: right;">
+                    @if($logoSmpBase64)
+                        <img src="{{ $logoSmpBase64 }}" alt="SMP Muhammadiyah 1 Yogyakarta" style="height: 15mm;">
+                    @else
+                        <span style="font-size: 10pt; font-weight: bold; color: #0b2347;">SMP MUHAMMADIYAH 1 YOGYAKARTA</span>
+                    @endif
+                </td>
+            </tr>
+        </table>
 
-                <!-- Header -->
-                <table class="header-table">
-                    <tr>
-                        <td class="header-logos">
-                            @if($logoMuhiBase64 || $logoSmpBase64)
-                                @if($logoMuhiBase64)
-                                    <img src="{{ $logoMuhiBase64 }}" alt="Muhijunior ISS">
-                                @endif
-                                @if($logoSmpBase64)
-                                    <img src="{{ $logoSmpBase64 }}" alt="SMP Muhammadiyah 1 Yogyakarta">
-                                @endif
-                            @else
-                                <div style="font-size: 11pt; font-weight: bold; color: #0b2347; letter-spacing: 1px;">
-                                    MUHIJUNIOR ISS <span style="color: #f59e0b;">&bull;</span> SMP MUHAMMADIYAH 1 YOGYAKARTA
-                                </div>
-                            @endif
-                        </td>
-                        <td class="cert-number">
-                            No. CERT/CFK-2026/{{ $participant->reg_code }}<br>
-                            <span style="color: #64748b; font-weight: normal;">{{ $participant->session_label }}</span>
-                        </td>
-                    </tr>
-                </table>
+        <!-- White Certificate Card -->
+        <div class="white-card">
+            <h1 class="title">SERTIFIKAT</h1>
+            <div class="cert-number">No. CERT/CFK-2026/{{ $participant->reg_code }}</div>
 
-                <!-- Main Content -->
-                <div class="center">
-                    <div class="cert-badge">SMP Muhammadiyah 1 Yogyakarta &bull; Muhijunior ISS</div>
-                    <h1 class="title">Sertifikat</h1>
-                    <p class="subtitle">Penghargaan Peserta</p>
+            <p class="presented-to">diberikan kepada:</p>
+            <div class="student-name">{{ strtoupper($participant->student_name) }}</div>
+            <div class="school-name">{{ strtoupper($participant->school_name) }}</div>
 
-                    <p class="presented-to">Diberikan dengan bangga kepada:</p>
-                    <div class="student-name">{{ $participant->student_name }}</div>
-                    <div class="school-name">{{ $participant->school_name }}</div>
+            <p class="description">
+                sebagai Peserta dalam agenda <strong>&ldquo;{{ $eventName }}&rdquo;</strong>
+                @if(!empty($eventTagline))
+                    ({{ $eventTagline }})
+                @endif
+                yang diselenggarakan SMP Muhammadiyah 1 Yogyakarta pada {{ $eventDate }}.
+            </p>
 
-                    <p class="description">
-                        Telah berpartisipasi aktif dan menyelesaikan seluruh rangkaian workshop
-                        <strong>{{ $eventName }}</strong>
-                        (<em>Block Programming Scratch, Pemanfaatan A.I., &amp; Keamanan Digital</em>)
-                        yang diselenggarakan pada <strong>{{ $eventDate }}</strong> bertempat di
-                        <strong>{{ $eventLocation }}</strong>.
-                    </p>
+            <div class="signature-block">
+                <p class="sign-title">
+                    Mengetahui Kepala Sekolah<br>
+                    SMP Muhammadiyah 1 Yogyakarta
+                </p>
+
+                <div class="sign-space">
+                    @if(!empty($capBase64))
+                        <img src="{{ $capBase64 }}" alt="Cap Sekolah" class="sign-cap">
+                    @endif
+                    @if(!empty($ttdBase64))
+                        <img src="{{ $ttdBase64 }}" alt="TTD Kepala Sekolah" class="sign-ttd">
+                    @endif
                 </div>
 
-                <!-- Signatures & Verification -->
-                <table class="footer-table">
-                    <tr>
-                        <td class="sign-box">
-                            <div>Ketua Panitia Kegiatan</div>
-                            <div class="sign-line"></div>
-                            <strong>Tim Muhijunior ISS</strong><br>
-                            <span style="font-size: 8pt; color: #64748b;">SMP Muhammadiyah 1 Yogyakarta</span>
-                        </td>
-                        <td class="verify-box">
-                            <div>Kode Verifikasi Peserta</div>
-                            <div class="verify-pill">{{ $participant->reg_code }}</div>
-                            <div style="margin-top: 1.5mm; font-size: 7.5pt; color: #64748b;">
-                                Tervalidasi hadir pada {{ $participant->attended_at ? $participant->attended_at->format('d M Y, H:i') . ' WIB' : $eventDate }}
-                            </div>
-                        </td>
-                        <td class="sign-box">
-                            <div>Yogyakarta, {{ $eventDate }}</div>
-                            <div class="sign-line"></div>
-                            <strong>Kepala Sekolah / Penanggung Jawab</strong><br>
-                            <span style="font-size: 8pt; color: #64748b;">SMP Muhammadiyah 1 Yogyakarta</span>
-                        </td>
-                    </tr>
-                </table>
+                <p class="sign-name">Suwahono, S.Pd.</p>
+                <p class="sign-nbm">NBM. 960.434</p>
+            </div>
+
+            <div class="bottom-code">
+                Kode Verifikasi: {{ $participant->reg_code }} &bull; {{ $participant->session_label }}
             </div>
         </div>
     </div>
