@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Klaim Sertifikat Peserta - ' . $eventName)
+@section('title', 'Klaim e-Sertifikat dan e-Modul Workshop - ' . $eventName)
 
 @section('content')
 @php
@@ -32,10 +32,10 @@
                     Khusus Peserta yang Hadir di Acara
                 </span>
                 <h1 class="font-display font-black text-2xl sm:text-3xl text-blue-950">
-                    Klaim Sertifikat Workshop
+                    Klaim e-Sertifikat dan e-Modul Workshop
                 </h1>
                 <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                    Masukkan <strong>5 huruf kode unik pendaftaran</strong> Anda untuk mengunduh E-Sertifikat resmi format <strong>PDF</strong> sesuai nama peserta.
+                    Masukkan <strong>5 huruf kode unik pendaftaran</strong> Anda untuk mengunduh <strong>e-Modul</strong> dan <strong>e-Sertifikat</strong> resmi format <strong>PDF</strong> sesuai nama peserta.
                 </p>
             </div>
 
@@ -77,7 +77,7 @@
                 </div>
 
                 <button type="submit" class="w-full py-3.5 px-6 bg-blue-950 hover:bg-blue-900 text-white font-display font-black text-sm sm:text-base rounded-2xl border-2 border-blue-950 shadow-md transition-all cursor-pointer">
-                    Cek &amp; Klaim Sertifikat &rarr;
+                    Cek &amp; Klaim e-Sertifikat &amp; e-Modul &rarr;
                 </button>
             </form>
 

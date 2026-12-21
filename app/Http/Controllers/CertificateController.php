@@ -104,6 +104,30 @@ class CertificateController extends Controller
     }
 
     /**
+     * Download the official workshop e-Modul PDF for attended participants.
+     */
+    public function downloadModule($reg_code)
+    {
+        $code = strtoupper(trim((string) $reg_code));
+        $participant = Participant::where('reg_code', $code)->firstOrFail();
+
+        if ($participant->status === 'DIBATALKAN' || !$participant->is_attended) {
+            return redirect()
+                ->route('certificate.claim', ['code' => $participant->reg_code])
+                ->with('claim_error', "e-Modul dan e-Sertifikat atas nama {$participant->student_name} ({$participant->reg_code}) hanya tersedia bagi peserta yang sudah tercatat hadir di acara.");
+        }
+
+        $modulePath = public_path('files/e-modul-coding-ai-2026.pdf');
+        if (!file_exists($modulePath)) {
+            abort(404, 'File e-Modul workshop belum tersedia.');
+        }
+
+        return response()->download($modulePath, 'e-Modul-Coding-AI-Google-Interland-2026.pdf', [
+            'Content-Type' => 'application/pdf',
+        ]);
+    }
+
+    /**
      * Build a downloadable PDF response for a verified attended participant.
      */
     public static function buildPdfResponse(Participant $participant)

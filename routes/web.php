@@ -23,6 +23,7 @@ Route::get('/klaim-sertifikat', [CertificateController::class, 'claim'])->name('
 Route::post('/klaim-sertifikat', [CertificateController::class, 'verify'])->name('certificate.verify');
 Route::get('/sertifikat/{reg_code}', [CertificateController::class, 'show'])->name('certificate.show');
 Route::get('/sertifikat/{reg_code}/pdf', [CertificateController::class, 'download'])->name('certificate.download');
+Route::get('/sertifikat/{reg_code}/modul', [CertificateController::class, 'downloadModule'])->name('certificate.module');
 
 /*
 |--------------------------------------------------------------------------

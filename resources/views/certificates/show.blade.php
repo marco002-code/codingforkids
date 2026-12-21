@@ -86,10 +86,13 @@
                     </div>
                 </div>
 
-                <!-- Download PDF Action -->
-                <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
-                    <a href="{{ route('certificate.download', $participant->reg_code) }}" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-emerald-600 hover:bg-emerald-700 text-white font-display font-black text-base rounded-2xl border-2 border-emerald-800 shadow-lg transition-all">
-                        <span>⬇️ Unduh Sertifikat Resmi (PDF)</span>
+                <!-- Download PDF & e-Modul Actions -->
+                <div class="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3">
+                    <a href="{{ route('certificate.download', $participant->reg_code) }}" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 bg-emerald-600 hover:bg-emerald-700 text-white font-display font-black text-sm sm:text-base rounded-2xl border-2 border-emerald-800 shadow-lg transition-all">
+                        <span>⬇️ Unduh e-Sertifikat (PDF)</span>
+                    </a>
+                    <a href="{{ route('certificate.module', $participant->reg_code) }}" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 bg-blue-950 hover:bg-blue-900 text-white font-display font-black text-sm sm:text-base rounded-2xl border-2 border-blue-950 shadow-lg transition-all">
+                        <span>📘 Unduh e-Modul Workshop (PDF)</span>
                     </a>
                     <a href="{{ route('ticket.show', $participant->reg_code) }}" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-4 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs rounded-2xl border border-slate-300 transition-colors">
                         <span>🎫 Lihat E-Ticket</span>

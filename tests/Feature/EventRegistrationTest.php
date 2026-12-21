@@ -1088,7 +1088,7 @@ class EventRegistrationTest extends TestCase
         // 1. Public claim page loads
         $this->get(route('certificate.claim'))
             ->assertStatus(200)
-            ->assertSee('Klaim Sertifikat Workshop');
+            ->assertSee('Klaim e-Sertifikat dan e-Modul Workshop');
 
         // 2. Non-existent code fails
         $this->post(route('certificate.verify'), ['reg_code' => 'XXXXX'])
@@ -1118,6 +1118,15 @@ class EventRegistrationTest extends TestCase
         $this->assertStringContainsString('application/pdf', (string) $pdfRes->headers->get('content-type'));
         $pdfBytes = $pdfRes->getContent();
         $this->assertEquals(1, preg_match_all('/\/Type\s*\/Page\b/', $pdfBytes), 'Certificate PDF must be exactly 1 A4 page');
+
+        // 4b. Attended participant can also download workshop e-Modul PDF
+        $modulRes = $this->get(route('certificate.module', 'CRT01'));
+        $modulRes->assertStatus(200);
+        $this->assertStringContainsString('application/pdf', (string) $modulRes->headers->get('content-type'));
+
+        // Unattended participant cannot download e-Modul
+        $this->get(route('certificate.module', 'CRT02'))
+            ->assertRedirect();
 
         // 5. Admin / Panitia sees attended participant in certificate list and can download PDF
         $panitia = User::create([
