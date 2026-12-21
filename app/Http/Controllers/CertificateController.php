@@ -113,10 +113,15 @@ class CertificateController extends Controller
         $eventDate = Setting::get('event_date', 'Senin, 21 Desember 2026');
         $eventLocation = Setting::get('event_location', 'SMP Muhammadiyah 1 Yogyakarta');
 
+        $bgPath = public_path('images/cert-bg-2026.jpg');
         $logoMuhiPath = public_path('images/logo-muhijunior-iss.png');
         $logoSmpPath = public_path('images/logo-smp-muh1.png');
         $ttdPath = public_path('images/ttd-kepsek.png');
         $capPath = public_path('images/cap-sekolah.png');
+
+        $bgBase64 = file_exists($bgPath)
+            ? 'data:image/jpeg;base64,' . base64_encode(file_get_contents($bgPath))
+            : null;
 
         $hasGd = extension_loaded('gd');
         $logoMuhiBase64 = ($hasGd && file_exists($logoMuhiPath))
@@ -138,6 +143,7 @@ class CertificateController extends Controller
             'eventTagline',
             'eventDate',
             'eventLocation',
+            'bgBase64',
             'logoMuhiBase64',
             'logoSmpBase64',
             'ttdBase64',
