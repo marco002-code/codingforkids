@@ -33,7 +33,7 @@
 
                     <div class="bg-white/10 border border-white/20 rounded-2xl px-4 py-3 text-center shrink-0">
                         <span class="block text-[10px] uppercase tracking-wider text-slate-300 font-bold">No. Sertifikat</span>
-                        <span class="font-mono font-black text-sm text-amber-300">365.{{ $participant->reg_code }}/PER/III.4.AU.201/O/2026</span>
+                        <span class="font-mono font-black text-sm text-amber-300">{{ $participant->formatted_cert_number }}</span>
                     </div>
                 </div>
             </div>
@@ -53,7 +53,7 @@
                         </h2>
                         <div class="w-24 h-1 bg-amber-400 mx-auto rounded-full"></div>
                         <p class="font-mono text-xs font-bold text-blue-950">
-                            365.{{ $participant->reg_code }}/PER/III.4.AU.201/O/2026
+                            {{ $participant->formatted_cert_number }}
                         </p>
                         <p class="text-xs text-slate-600 pt-1">diberikan kepada:</p>
                         <h3 class="font-serif font-black text-xl sm:text-2xl text-blue-950 border-b-2 border-amber-400 inline-block pb-1 px-4 uppercase">
@@ -63,11 +63,11 @@
                             {{ $participant->school_name }}
                         </p>
                         <p class="text-xs text-slate-700 max-w-lg mx-auto leading-relaxed">
-                            sebagai Peserta dalam agenda <strong>&ldquo;{{ $eventName }}&rdquo;</strong> (Belajar Block Programming, Pemanfaatan A.I. &amp; Keamanan Digital untuk Siswa SD) yang diselenggarakan SMP Muhammadiyah 1 Yogyakarta pada <strong>{{ $eventDate }}</strong>.
+                            sebagai Peserta dalam agenda <strong>&ldquo;{{ $eventName }}&rdquo;</strong> ({{ $certSubtitle }}) yang diselenggarakan {{ $schoolName }} pada <strong>{{ $eventDate }}</strong>.
                         </p>
                         <div class="pt-2 flex flex-col items-center">
                             <p class="text-[11px] text-slate-700 font-semibold leading-snug">
-                                Mengetahui Kepala Sekolah<br>SMP Muhammadiyah 1 Yogyakarta
+                                Mengetahui Kepala Sekolah<br>{{ $schoolName }}
                             </p>
                             <div class="relative w-52 h-20 flex items-center justify-center my-1">
                                 @if(file_exists(public_path('images/cap-sekolah.png')))
@@ -77,8 +77,8 @@
                                     <img src="{{ asset('images/ttd-kepsek.png') }}" alt="TTD Kepala Sekolah" class="relative z-10 h-14 w-auto object-contain ml-6 pointer-events-none">
                                 @endif
                             </div>
-                            <p class="text-xs font-extrabold text-blue-950">Suwahono, S.Pd.</p>
-                            <p class="text-[11px] text-slate-600">NBM. 960.434</p>
+                            <p class="text-xs font-extrabold text-blue-950">{{ $principalName }}</p>
+                            <p class="text-[11px] text-slate-600">{{ $principalNbm }}</p>
                         </div>
                         <div class="pt-1 text-[10px] text-slate-500 font-medium">
                             Kode Verifikasi: <strong>{{ $participant->reg_code }}</strong> &bull; {{ $participant->session_label }}

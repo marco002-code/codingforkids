@@ -82,7 +82,7 @@
                 </div>
                 <div>
                     <h2 class="font-extrabold text-sm text-white leading-tight">Panel Panitia</h2>
-                    <span class="text-[10px] text-slate-400 block font-medium">Coding &amp; A.I. 2026</span>
+                    <span class="text-[10px] text-slate-400 block font-medium">Coding &amp; A.I. {{ \App\Models\Setting::get('event_year', date('Y')) }}</span>
                 </div>
             </div>
             <button id="mobileDrawerClose" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800" aria-label="Tutup Menu">
@@ -241,7 +241,7 @@
                     </div>
                     <div class="text-center">
                         <h2 class="font-extrabold text-sm text-white tracking-tight">Panel Panitia Workshop</h2>
-                        <p class="text-[11px] text-slate-400 mt-0.5">Coding for Kids &amp; A.I. 2026</p>
+                        <p class="text-[11px] text-slate-400 mt-0.5">Coding for Kids &amp; A.I. {{ \App\Models\Setting::get('event_year', date('Y')) }}</p>
                     </div>
                 </a>
             </div>
@@ -410,7 +410,7 @@
                 </span>
                 <span class="text-slate-300">&bull;</span>
                 <h2 class="text-sm font-extrabold text-slate-800">
-                    @yield('title', 'Coding for Kids & A.I. 2026')
+                    @yield('title', 'Coding for Kids & A.I. ' . \App\Models\Setting::get('event_year', date('Y')))
                 </h2>
             </div>
 

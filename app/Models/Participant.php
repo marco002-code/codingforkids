@@ -12,6 +12,7 @@ class Participant extends Model
 
     protected $fillable = [
         'reg_code',
+        'event_year',
         'session',
         'student_name',
         'nickname',
@@ -60,6 +61,24 @@ class Participant extends Model
     public function scopeSession(Builder $query, $session): Builder
     {
         return $query->where('session', (string) $session);
+    }
+
+    public function scopeForYear(Builder $query, ?string $year = null): Builder
+    {
+        $targetYear = $year ?: (string) Setting::get('event_year', '2026');
+        return $query->where('event_year', $targetYear);
+    }
+
+    /**
+     * Format dynamic certificate number using setting template.
+     * Supports {code} and {year} placeholders.
+     */
+    public function getFormattedCertNumberAttribute(): string
+    {
+        $template = (string) Setting::get('cert_number_format', '365.{code}/PER/III.4.AU.201/O/{year}');
+        $year = $this->event_year ?: (string) Setting::get('event_year', '2026');
+
+        return str_replace(['{code}', '{year}'], [$this->reg_code, $year], $template);
     }
 
     /**

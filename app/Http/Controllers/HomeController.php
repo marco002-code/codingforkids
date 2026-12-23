@@ -14,6 +14,7 @@ class HomeController extends Controller
     public function index()
     {
         $registrationStatus = Setting::get('registration_status', 'OPEN');
+        $activeYear = (string) Setting::get('event_year', '2026');
 
         // Session 1 (Pagi)
         $s1Name = Setting::get('session_1_name', 'Sesi 1 (Pagi)');
@@ -22,8 +23,8 @@ class HomeController extends Controller
         $s1DurationShort = Setting::calculateDurationShort($s1Time);
         $s1Max = (int) Setting::get('session_1_quota', 90);
         $s1WaitlistMax = (int) Setting::get('session_1_waitlist_quota', 30);
-        $s1MainCount = Participant::session('1')->utama()->count();
-        $s1WaitlistCount = Participant::session('1')->cadangan()->count();
+        $s1MainCount = Participant::forYear($activeYear)->session('1')->utama()->count();
+        $s1WaitlistCount = Participant::forYear($activeYear)->session('1')->cadangan()->count();
         $s1RemainingMain = max(0, $s1Max - $s1MainCount);
         $s1RemainingWaitlist = max(0, $s1WaitlistMax - $s1WaitlistCount);
         $s1Percent = $s1Max > 0 ? min(100, round(($s1MainCount / $s1Max) * 100)) : 100;
@@ -37,8 +38,8 @@ class HomeController extends Controller
         $s2DurationShort = Setting::calculateDurationShort($s2Time);
         $s2Max = (int) Setting::get('session_2_quota', 90);
         $s2WaitlistMax = (int) Setting::get('session_2_waitlist_quota', 30);
-        $s2MainCount = Participant::session('2')->utama()->count();
-        $s2WaitlistCount = Participant::session('2')->cadangan()->count();
+        $s2MainCount = Participant::forYear($activeYear)->session('2')->utama()->count();
+        $s2WaitlistCount = Participant::forYear($activeYear)->session('2')->cadangan()->count();
         $s2RemainingMain = max(0, $s2Max - $s2MainCount);
         $s2RemainingWaitlist = max(0, $s2WaitlistMax - $s2WaitlistCount);
         $s2Percent = $s2Max > 0 ? min(100, round(($s2MainCount / $s2Max) * 100)) : 100;
@@ -78,8 +79,9 @@ class HomeController extends Controller
     {
         $session = (string) $request->query('session', 'all');
         $search = trim($request->query('search', ''));
+        $activeYear = (string) Setting::get('event_year', '2026');
 
-        $query = Participant::utama()->orderBy('session')->orderBy('id');
+        $query = Participant::forYear($activeYear)->utama()->orderBy('session')->orderBy('id');
 
         if (in_array($session, ['1', '2'])) {
             $query->where('session', $session);
@@ -95,8 +97,8 @@ class HomeController extends Controller
 
         $participants = $query->paginate(30)->withQueryString();
 
-        $s1Total = Participant::session('1')->utama()->count();
-        $s2Total = Participant::session('2')->utama()->count();
+        $s1Total = Participant::forYear($activeYear)->session('1')->utama()->count();
+        $s2Total = Participant::forYear($activeYear)->session('2')->utama()->count();
         $totalSelected = $s1Total + $s2Total;
 
         $s1Name = Setting::get('session_1_name', 'Sesi 1 (Pagi)');
@@ -107,7 +109,9 @@ class HomeController extends Controller
         $s2Time = Setting::get('session_2_time', '10:30 – 12:00 WIB');
         $s2Max = (int) Setting::get('session_2_quota', 90);
 
-        $eventDate = Setting::get('event_date', 'Senin, 21 Desember 2026');
+        $eventName = Setting::get('event_name', 'Coding for Kids and A.I. for Learning');
+        $eventYear = $activeYear;
+        $eventDate = Setting::get('event_date', 'Desember 2027');
         $eventLocation = Setting::get('event_location', 'Laboratorium Komputer SMP Muhammadiyah 1 Yogyakarta');
         $contactWhatsapp = Setting::get('contact_whatsapp', '081234567890');
         $isPublished = (bool) Setting::get('publish_selected_participants', '0');
@@ -117,7 +121,7 @@ class HomeController extends Controller
             's1Total', 's2Total', 'totalSelected',
             's1Name', 's1Time', 's1Max',
             's2Name', 's2Time', 's2Max',
-            'eventDate', 'eventLocation', 'contactWhatsapp', 'isPublished'
+            'eventName', 'eventYear', 'eventDate', 'eventLocation', 'contactWhatsapp', 'isPublished'
         ));
     }
 

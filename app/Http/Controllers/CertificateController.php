@@ -76,13 +76,21 @@ class CertificateController extends Controller
         $eventDate = Setting::get('event_date', 'Senin, 21 Desember 2026');
         $eventLocation = Setting::get('event_location', 'Lab TIK SMP Muhammadiyah 1 Yogyakarta');
         $contactWhatsapp = Setting::get('contact_whatsapp', '081234567890');
+        $schoolName = Setting::get('school_name', 'SMP Muhammadiyah 1 Yogyakarta');
+        $principalName = Setting::get('principal_name', 'Suwahono, S.Pd.');
+        $principalNbm = Setting::get('principal_nbm', 'NBM. 960.434');
+        $certSubtitle = Setting::get('cert_subtitle', 'Belajar Block Programming, Pemanfaatan A.I. & Keamanan Digital untuk Siswa SD');
 
         return view('certificates.show', compact(
             'participant',
             'eventName',
             'eventDate',
             'eventLocation',
-            'contactWhatsapp'
+            'contactWhatsapp',
+            'schoolName',
+            'principalName',
+            'principalNbm',
+            'certSubtitle'
         ));
     }
 
@@ -136,6 +144,11 @@ class CertificateController extends Controller
         $eventTagline = Setting::get('event_tagline', 'Belajar Block Programming, Pemanfaatan A.I. & Keamanan Digital');
         $eventDate = Setting::get('event_date', 'Senin, 21 Desember 2026');
         $eventLocation = Setting::get('event_location', 'SMP Muhammadiyah 1 Yogyakarta');
+        $eventYear = $participant->event_year ?: (string) Setting::get('event_year', '2026');
+        $schoolName = Setting::get('school_name', 'SMP Muhammadiyah 1 Yogyakarta');
+        $principalName = Setting::get('principal_name', 'Suwahono, S.Pd.');
+        $principalNbm = Setting::get('principal_nbm', 'NBM. 960.434');
+        $certSubtitle = Setting::get('cert_subtitle', 'Belajar Block Programming, Pemanfaatan A.I. & Keamanan Digital untuk Siswa SD');
 
         $bgPath = public_path('images/cert-bg-2026.jpg');
         $logoMuhiPath = public_path('images/logo-muhijunior-iss.png');
@@ -167,6 +180,11 @@ class CertificateController extends Controller
             'eventTagline',
             'eventDate',
             'eventLocation',
+            'eventYear',
+            'schoolName',
+            'principalName',
+            'principalNbm',
+            'certSubtitle',
             'bgBase64',
             'logoMuhiBase64',
             'logoSmpBase64',

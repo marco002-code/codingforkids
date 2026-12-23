@@ -509,7 +509,7 @@
             </div>
 
             <div class="pt-8 border-t border-blue-900 text-center text-xs text-slate-400 flex flex-col sm:flex-row items-center justify-between gap-4">
-                <p>&copy; 2026 Coding for Kids &bull; SMP Muhammadiyah 1 Yogyakarta. All rights reserved.</p>
+                <p>&copy; {{ \App\Models\Setting::get('event_year', date('Y')) }} {{ \App\Models\Setting::get('event_name', 'Coding for Kids') }} &bull; {{ \App\Models\Setting::get('school_name', 'SMP Muhammadiyah 1 Yogyakarta') }}. All rights reserved.</p>
                 <p class="text-slate-500 font-mono text-[11px]">School Of Creative People &bull; coding.muhijunior.id</p>
             </div>
         </div>

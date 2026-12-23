@@ -43,7 +43,7 @@
                     Daftar Peserta Terpilih
                 </h1>
                 <p class="font-display font-bold text-sm sm:text-base text-blue-950/90 mt-2">
-                    Workshop Coding for Kids and A.I. for Learning 2026 &bull; SMP Muhammadiyah 1 Yogyakarta
+                    Workshop {{ $eventName ?? \App\Models\Setting::get('event_name', 'Coding for Kids and A.I. for Learning') }} {{ $eventYear ?? \App\Models\Setting::get('event_year', date('Y')) }} &bull; {{ \App\Models\Setting::get('school_name', 'SMP Muhammadiyah 1 Yogyakarta') }}
                 </p>
                 <div class="mt-4 flex flex-wrap gap-4 text-xs font-bold text-blue-950">
                     <span class="flex items-center gap-1.5">

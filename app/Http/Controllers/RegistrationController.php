@@ -59,12 +59,13 @@ class RegistrationController extends Controller
         // 3. Process registration atomically with DB transaction per session
         try {
             $participant = DB::transaction(function () use ($request, $session) {
+                $activeYear = (string) Setting::get('event_year', '2026');
                 $maxMain = (int) Setting::get("session_{$session}_quota", 90);
                 $maxWaitlist = (int) Setting::get("session_{$session}_waitlist_quota", 30);
 
-                // Lock the session participants count
-                $activeMainCount = Participant::where('session', $session)->where('status', 'UTAMA')->lockForUpdate()->count();
-                $activeWaitlistCount = Participant::where('session', $session)->where('status', 'CADANGAN')->lockForUpdate()->count();
+                // Lock the session participants count for the active event year
+                $activeMainCount = Participant::forYear($activeYear)->where('session', $session)->where('status', 'UTAMA')->lockForUpdate()->count();
+                $activeWaitlistCount = Participant::forYear($activeYear)->where('session', $session)->where('status', 'CADANGAN')->lockForUpdate()->count();
 
                 if ($activeMainCount < $maxMain) {
                     $status = 'UTAMA';
@@ -83,6 +84,7 @@ class RegistrationController extends Controller
 
                 return Participant::create([
                     'reg_code' => $regCode,
+                    'event_year' => $activeYear,
                     'session' => $session,
                     'student_name' => $studentName,
                     'nickname' => $autoNickname,

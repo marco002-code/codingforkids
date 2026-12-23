@@ -28,11 +28,31 @@
                 <span>Lihat Pengumuman &rarr;</span>
             </a>
 
-            <a href="{{ route('admin.export', ['tab' => $tab, 'session' => $sessionFilter]) }}" class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl shadow-xs transition-colors">
+            <a href="{{ route('admin.export', ['tab' => $tab, 'session' => $sessionFilter, 'year' => $selectedYear]) }}" class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl shadow-xs transition-colors">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
-                <span>Unduh CSV</span>
+                <span>Unduh CSV {{ $selectedYear === 'all' ? 'Semua Tahun' : $selectedYear }}</span>
             </a>
         </div>
+    </div>
+
+    <!-- Year Archive Selector -->
+    <div class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-xs flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+            <span class="text-[11px] font-black uppercase tracking-wider text-slate-500 px-1">Arsip Tahun Acara:</span>
+            @foreach($availableYears as $yr)
+                <a href="{{ route('admin.participants', ['tab' => $tab, 'session' => $sessionFilter, 'search' => $search, 'year' => $yr]) }}" class="px-3 py-1.5 rounded-xl text-xs font-black transition-all {{ $selectedYear === (string) $yr ? 'bg-indigo-600 text-white shadow-xs' : 'bg-slate-100 text-slate-700 hover:bg-slate-200' }}">
+                    {{ $yr }} @if((string) $yr === $activeYear) <span class="text-[10px] opacity-80">(Aktif)</span> @endif
+                </a>
+            @endforeach
+            <a href="{{ route('admin.participants', ['tab' => $tab, 'session' => $sessionFilter, 'search' => $search, 'year' => 'all']) }}" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all {{ $selectedYear === 'all' ? 'bg-slate-800 text-white shadow-xs' : 'bg-slate-100 text-slate-600 hover:bg-slate-200' }}">
+                Semua Tahun
+            </a>
+        </div>
+        @if($selectedYear !== $activeYear && $selectedYear !== 'all')
+            <span class="text-[11px] font-bold text-amber-800 bg-amber-50 border border-amber-200 px-3 py-1 rounded-full">
+                📦 Menampilkan Arsip Tahun {{ $selectedYear }}
+            </span>
+        @endif
     </div>
 
     <!-- Filters Row: Session Pill & Tab Badges -->
@@ -40,22 +60,22 @@
         
         <!-- Status Tabs -->
         <div class="flex flex-wrap items-center gap-2">
-            <a href="{{ route('admin.participants', ['tab' => 'utama', 'session' => $sessionFilter, 'search' => $search]) }}" class="px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 {{ $tab === 'utama' ? 'bg-emerald-600 text-white shadow-sm' : 'bg-white text-slate-600 hover:bg-slate-50 border border-slate-200' }}">
+            <a href="{{ route('admin.participants', ['tab' => 'utama', 'session' => $sessionFilter, 'search' => $search, 'year' => $selectedYear]) }}" class="px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 {{ $tab === 'utama' ? 'bg-emerald-600 text-white shadow-sm' : 'bg-white text-slate-600 hover:bg-slate-50 border border-slate-200' }}">
                 <span>Peserta Utama</span>
                 <span class="px-1.5 py-0.5 rounded-md text-[10px] {{ $tab === 'utama' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-700' }}">{{ $counts['utama'] }}</span>
             </a>
 
-            <a href="{{ route('admin.participants', ['tab' => 'cadangan', 'session' => $sessionFilter, 'search' => $search]) }}" class="px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 {{ $tab === 'cadangan' ? 'bg-amber-600 text-white shadow-sm' : 'bg-white text-slate-600 hover:bg-slate-50 border border-slate-200' }}">
+            <a href="{{ route('admin.participants', ['tab' => 'cadangan', 'session' => $sessionFilter, 'search' => $search, 'year' => $selectedYear]) }}" class="px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 {{ $tab === 'cadangan' ? 'bg-amber-600 text-white shadow-sm' : 'bg-white text-slate-600 hover:bg-slate-50 border border-slate-200' }}">
                 <span>Peserta Cadangan</span>
                 <span class="px-1.5 py-0.5 rounded-md text-[10px] {{ $tab === 'cadangan' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-700' }}">{{ $counts['cadangan'] }}</span>
             </a>
 
-            <a href="{{ route('admin.participants', ['tab' => 'dibatalkan', 'session' => $sessionFilter, 'search' => $search]) }}" class="px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 {{ $tab === 'dibatalkan' ? 'bg-rose-600 text-white shadow-sm' : 'bg-white text-slate-600 hover:bg-slate-50 border border-slate-200' }}">
+            <a href="{{ route('admin.participants', ['tab' => 'dibatalkan', 'session' => $sessionFilter, 'search' => $search, 'year' => $selectedYear]) }}" class="px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 {{ $tab === 'dibatalkan' ? 'bg-rose-600 text-white shadow-sm' : 'bg-white text-slate-600 hover:bg-slate-50 border border-slate-200' }}">
                 <span>Dibatalkan</span>
                 <span class="px-1.5 py-0.5 rounded-md text-[10px] {{ $tab === 'dibatalkan' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-700' }}">{{ $counts['dibatalkan'] }}</span>
             </a>
 
-            <a href="{{ route('admin.participants', ['tab' => 'all', 'session' => $sessionFilter, 'search' => $search]) }}" class="px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 {{ $tab === 'all' ? 'bg-slate-800 text-white shadow-sm' : 'bg-white text-slate-600 hover:bg-slate-50 border border-slate-200' }}">
+            <a href="{{ route('admin.participants', ['tab' => 'all', 'session' => $sessionFilter, 'search' => $search, 'year' => $selectedYear]) }}" class="px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 {{ $tab === 'all' ? 'bg-slate-800 text-white shadow-sm' : 'bg-white text-slate-600 hover:bg-slate-50 border border-slate-200' }}">
                 <span>Semua Data</span>
                 <span class="px-1.5 py-0.5 rounded-md text-[10px] {{ $tab === 'all' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-700' }}">{{ $counts['all'] }}</span>
             </a>

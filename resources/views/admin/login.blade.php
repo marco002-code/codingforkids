@@ -26,7 +26,7 @@
                 <img src="{{ asset('images/logo-smp-muh1.png') }}" alt="SMP Muhammadiyah 1 Yogyakarta" class="h-10 w-auto object-contain">
             </div>
             <h1 class="text-2xl font-black text-white tracking-tight">Portal Panitia Event</h1>
-            <p class="text-xs text-slate-400 mt-1">Coding for Kids and A.I. for Learning 2026</p>
+            <p class="text-xs text-slate-400 mt-1">{{ \App\Models\Setting::get('event_name', 'Coding for Kids and A.I. for Learning') }} {{ \App\Models\Setting::get('event_year', date('Y')) }}</p>
         </div>
 
         @if($errors->any())

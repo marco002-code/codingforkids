@@ -207,7 +207,7 @@
         <div class="content-box">
             <h1 class="title">SERTIFIKAT</h1>
             <div class="title-line"></div>
-            <div class="cert-number">365.{{ $participant->reg_code }}/PER/III.4.AU.201/O/2026</div>
+            <div class="cert-number">{{ $participant->formatted_cert_number }}</div>
 
             <p class="presented-to">diberikan kepada:</p>
             <div class="student-name">{{ strtoupper($participant->student_name) }}</div>
@@ -216,14 +216,14 @@
 
             <p class="description">
                 sebagai Peserta dalam agenda <strong>&ldquo;{{ $eventName }}&rdquo;</strong>
-                (Belajar Block Programming, Pemanfaatan A.I. &amp; Keamanan Digital untuk Siswa SD)
-                yang diselenggarakan SMP Muhammadiyah 1 Yogyakarta pada {{ $eventDate }}.
+                ({{ $certSubtitle }})
+                yang diselenggarakan {{ $schoolName }} pada {{ $eventDate }}.
             </p>
 
             <div class="signature-block">
                 <p class="sign-title">
                     Mengetahui Kepala Sekolah<br>
-                    SMP Muhammadiyah 1 Yogyakarta
+                    {{ $schoolName }}
                 </p>
 
                 <div class="sign-space">
@@ -235,12 +235,12 @@
                     @endif
                 </div>
 
-                <p class="sign-name">Suwahono, S.Pd.</p>
-                <p class="sign-nbm">NBM. 960.434</p>
+                <p class="sign-name">{{ $principalName }}</p>
+                <p class="sign-nbm">{{ $principalNbm }}</p>
             </div>
         </div>
 
-        <div class="bottom-event">CODING FOR KIDS &amp; A.I. 2026</div>
+        <div class="bottom-event">CODING FOR KIDS &amp; A.I. {{ $eventYear }}</div>
         <div class="bottom-verify">Kode Verifikasi: {{ $participant->reg_code }} &bull; {{ $participant->session_label }}</div>
     </div>
 </body>

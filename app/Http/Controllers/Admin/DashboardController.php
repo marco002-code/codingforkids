@@ -16,14 +16,16 @@ class DashboardController extends Controller
      */
     public function index()
     {
+        $activeYear = (string) Setting::get('event_year', '2026');
+
         // Session 1
         $s1Name = Setting::get('session_1_name', 'Sesi 1 (Pagi)');
         $s1Time = Setting::get('session_1_time', '07:30 – 10:00 WIB');
         $s1Max = (int) Setting::get('session_1_quota', 90);
         $s1WaitlistMax = (int) Setting::get('session_1_waitlist_quota', 30);
-        $s1Utama = Participant::session('1')->utama()->count();
-        $s1Cadangan = Participant::session('1')->cadangan()->count();
-        $s1Attended = Participant::session('1')->utama()->attended()->count();
+        $s1Utama = Participant::forYear($activeYear)->session('1')->utama()->count();
+        $s1Cadangan = Participant::forYear($activeYear)->session('1')->cadangan()->count();
+        $s1Attended = Participant::forYear($activeYear)->session('1')->utama()->attended()->count();
         $s1Remaining = max(0, $s1Max - $s1Utama);
 
         // Session 2
@@ -31,34 +33,34 @@ class DashboardController extends Controller
         $s2Time = Setting::get('session_2_time', '10:30 – 12:00 WIB');
         $s2Max = (int) Setting::get('session_2_quota', 90);
         $s2WaitlistMax = (int) Setting::get('session_2_waitlist_quota', 30);
-        $s2Utama = Participant::session('2')->utama()->count();
-        $s2Cadangan = Participant::session('2')->cadangan()->count();
-        $s2Attended = Participant::session('2')->utama()->attended()->count();
+        $s2Utama = Participant::forYear($activeYear)->session('2')->utama()->count();
+        $s2Cadangan = Participant::forYear($activeYear)->session('2')->cadangan()->count();
+        $s2Attended = Participant::forYear($activeYear)->session('2')->utama()->attended()->count();
         $s2Remaining = max(0, $s2Max - $s2Utama);
 
         // Global Totals
         $totalMax = $s1Max + $s2Max;
-        $totalAll = Participant::count();
+        $totalAll = Participant::forYear($activeYear)->count();
         $totalUtama = $s1Utama + $s2Utama;
         $totalCadangan = $s1Cadangan + $s2Cadangan;
-        $totalDibatalkan = Participant::dibatalkan()->count();
+        $totalDibatalkan = Participant::forYear($activeYear)->dibatalkan()->count();
         $totalAttended = $s1Attended + $s2Attended;
         $totalRemaining = $s1Remaining + $s2Remaining;
 
-        $recentParticipants = Participant::orderBy('id', 'desc')->take(10)->get();
-        $waitlistS1 = Participant::session('1')->cadangan()->take(4)->get();
-        $waitlistS2 = Participant::session('2')->cadangan()->take(4)->get();
+        $recentParticipants = Participant::forYear($activeYear)->orderBy('id', 'desc')->take(10)->get();
+        $waitlistS1 = Participant::forYear($activeYear)->session('1')->cadangan()->take(4)->get();
+        $waitlistS2 = Participant::forYear($activeYear)->session('2')->cadangan()->take(4)->get();
 
         return view('admin.dashboard', compact(
             's1Name', 's1Time', 's1Max', 's1WaitlistMax', 's1Utama', 's1Cadangan', 's1Attended', 's1Remaining',
             's2Name', 's2Time', 's2Max', 's2WaitlistMax', 's2Utama', 's2Cadangan', 's2Attended', 's2Remaining',
             'totalMax', 'totalAll', 'totalUtama', 'totalCadangan', 'totalDibatalkan', 'totalAttended', 'totalRemaining',
-            'recentParticipants', 'waitlistS1', 'waitlistS2'
+            'recentParticipants', 'waitlistS1', 'waitlistS2', 'activeYear'
         ));
     }
 
     /**
-     * Participant List with Session Filters & Search.
+     * Participant List with Session Filters, Search & Year Archive.
      */
     public function participants(Request $request)
     {
@@ -66,8 +68,28 @@ class DashboardController extends Controller
         $sessionFilter = $request->query('session', ''); // '', '1', '2'
         $search = trim($request->query('search', ''));
         $gender = $request->query('gender', '');
+        $activeYear = (string) Setting::get('event_year', '2026');
+        $selectedYear = (string) $request->query('year', $activeYear);
+
+        $availableYears = Participant::query()
+            ->select('event_year')
+            ->distinct()
+            ->whereNotNull('event_year')
+            ->where('event_year', '!=', '')
+            ->orderBy('event_year', 'desc')
+            ->pluck('event_year')
+            ->toArray();
+
+        if (!in_array($activeYear, $availableYears, true)) {
+            array_unshift($availableYears, $activeYear);
+        }
 
         $query = Participant::query();
+
+        // Filter Year (Archive)
+        if ($selectedYear !== 'all') {
+            $query->forYear($selectedYear);
+        }
 
         // Filter Session
         if ($sessionFilter && in_array($sessionFilter, ['1', '2'])) {
@@ -103,9 +125,12 @@ class DashboardController extends Controller
 
         $participants = $query->paginate(25)->withQueryString();
 
-        // Calculate dynamic counts based on session filter
-        $countQuery = function ($status = null) use ($sessionFilter) {
+        // Calculate dynamic counts based on year & session filter
+        $countQuery = function ($status = null) use ($sessionFilter, $selectedYear) {
             $q = Participant::query();
+            if ($selectedYear !== 'all') {
+                $q->forYear($selectedYear);
+            }
             if ($sessionFilter && in_array($sessionFilter, ['1', '2'])) {
                 $q->where('session', $sessionFilter);
             }
@@ -122,7 +147,10 @@ class DashboardController extends Controller
             'all' => $countQuery(),
         ];
 
-        return view('admin.participants', compact('participants', 'tab', 'sessionFilter', 'search', 'gender', 'counts'));
+        return view('admin.participants', compact(
+            'participants', 'tab', 'sessionFilter', 'search', 'gender', 'counts',
+            'activeYear', 'selectedYear', 'availableYears'
+        ));
     }
 
     /**
@@ -133,6 +161,7 @@ class DashboardController extends Controller
         $sessionFilter = $request->query('session', ''); // '', '1', '2'
         $statusFilter = $request->query('status', ''); // '', 'attended', 'unattended'
         $search = trim($request->query('search', ''));
+        $activeYear = (string) Setting::get('event_year', '2026');
 
         // Attendance stats
         $s1Name = Setting::get('session_1_name', 'Sesi 1 (Pagi)');
@@ -143,12 +172,12 @@ class DashboardController extends Controller
         $s2Time = Setting::get('session_2_time', '10:30 – 12:00 WIB');
         $s2Max = (int) Setting::get('session_2_quota', 90);
 
-        $s1TotalUtama = Participant::session('1')->utama()->count();
-        $s1Attended = Participant::session('1')->utama()->attended()->count();
+        $s1TotalUtama = Participant::forYear($activeYear)->session('1')->utama()->count();
+        $s1Attended = Participant::forYear($activeYear)->session('1')->utama()->attended()->count();
         $s1Percent = $s1TotalUtama > 0 ? round(($s1Attended / $s1TotalUtama) * 100) : 0;
 
-        $s2TotalUtama = Participant::session('2')->utama()->count();
-        $s2Attended = Participant::session('2')->utama()->attended()->count();
+        $s2TotalUtama = Participant::forYear($activeYear)->session('2')->utama()->count();
+        $s2Attended = Participant::forYear($activeYear)->session('2')->utama()->attended()->count();
         $s2Percent = $s2TotalUtama > 0 ? round(($s2Attended / $s2TotalUtama) * 100) : 0;
 
         $totalAttended = $s1Attended + $s2Attended;
@@ -156,7 +185,7 @@ class DashboardController extends Controller
         $totalPercent = $totalUtama > 0 ? round(($totalAttended / $totalUtama) * 100) : 0;
 
         // Query participants (exclude DIBATALKAN by default)
-        $query = Participant::where('status', '!=', 'DIBATALKAN');
+        $query = Participant::forYear($activeYear)->where('status', '!=', 'DIBATALKAN');
 
         if ($sessionFilter && in_array($sessionFilter, ['1', '2'])) {
             $query->where('session', $sessionFilter);
@@ -181,7 +210,7 @@ class DashboardController extends Controller
 
         $participants = $query->paginate(25)->withQueryString();
 
-        $recentCheckIns = Participant::where('is_attended', true)
+        $recentCheckIns = Participant::forYear($activeYear)->where('is_attended', true)
             ->orderBy('attended_at', 'desc')
             ->take(8)
             ->get();
@@ -474,8 +503,14 @@ class DashboardController extends Controller
     {
         $tab = $request->query('tab', 'all');
         $session = $request->query('session', '');
+        $activeYear = (string) Setting::get('event_year', '2026');
+        $year = (string) $request->query('year', $activeYear);
 
         $query = Participant::query();
+
+        if ($year !== 'all') {
+            $query->forYear($year);
+        }
 
         if ($session && in_array($session, ['1', '2'])) {
             $query->where('session', $session);
@@ -488,12 +523,13 @@ class DashboardController extends Controller
         } elseif ($tab === 'dibatalkan') {
             $query->dibatalkan()->orderBy('session', 'asc')->orderBy('id', 'asc');
         } else {
-            $query->orderBy('session', 'asc')->orderBy('id', 'asc');
+            $query->orderBy('event_year', 'desc')->orderBy('session', 'asc')->orderBy('id', 'asc');
         }
 
         $participants = $query->get();
         $sessionSuffix = $session ? "_sesi{$session}" : "_semuasesi";
-        $fileName = 'peserta_codingkids_' . $tab . $sessionSuffix . '_' . date('Ymd_His') . '.csv';
+        $yearSuffix = $year === 'all' ? '_semuatahun' : "_{$year}";
+        $fileName = 'peserta_codingkids' . $yearSuffix . '_' . $tab . $sessionSuffix . '_' . date('Ymd_His') . '.csv';
 
         $headers = [
             'Content-Type' => 'text/csv; charset=UTF-8',
@@ -511,6 +547,7 @@ class DashboardController extends Controller
 
             fputcsv($output, [
                 'No.',
+                'Tahun Acara',
                 'Kode Registrasi',
                 'Pilihan Sesi',
                 'Waktu Sesi',
@@ -534,6 +571,7 @@ class DashboardController extends Controller
             foreach ($participants as $p) {
                 fputcsv($output, [
                     $no++,
+                    $p->event_year ?? '2026',
                     $p->reg_code,
                     'Sesi ' . $p->session,
                     $p->session_time,
@@ -598,10 +636,16 @@ class DashboardController extends Controller
     {
         $request->validate([
             'event_name' => 'required|string|max:150',
+            'event_year' => 'nullable|digits:4',
             'event_tagline' => 'nullable|string|max:200',
             'event_subtitle' => 'nullable|string|max:250',
             'event_date' => 'required|string|max:100',
             'event_location' => 'required|string|max:200',
+            'school_name' => 'nullable|string|max:150',
+            'principal_name' => 'nullable|string|max:150',
+            'principal_nbm' => 'nullable|string|max:60',
+            'cert_number_format' => 'nullable|string|max:150',
+            'cert_subtitle' => 'nullable|string|max:250',
             
             'session_1_name' => 'required|string|max:100',
             'session_1_time' => 'required|string|max:100',
@@ -624,10 +668,16 @@ class DashboardController extends Controller
 
         foreach ($request->only([
             'event_name',
+            'event_year',
             'event_tagline',
             'event_subtitle',
             'event_date',
             'event_location',
+            'school_name',
+            'principal_name',
+            'principal_nbm',
+            'cert_number_format',
+            'cert_subtitle',
             'session_1_name',
             'session_1_time',
             'session_1_quota',
@@ -641,7 +691,9 @@ class DashboardController extends Controller
             'contact_whatsapp',
             'contact_email',
         ]) as $key => $value) {
-            Setting::set($key, $value);
+            if ($value !== null) {
+                Setting::set($key, $value);
+            }
         }
 
         $tab = $request->input('redirect_tab', 'event');
@@ -728,16 +780,22 @@ class DashboardController extends Controller
     {
         $sessionFilter = $request->query('session', '');
         $search = trim((string) $request->query('search', ''));
+        $activeYear = (string) Setting::get('event_year', '2026');
+        $selectedYear = (string) $request->query('year', $activeYear);
 
         $s1Name = Setting::get('session_1_name', 'Sesi 1 (Pagi)');
         $s2Name = Setting::get('session_2_name', 'Sesi 2 (Siang)');
 
-        $totalAttended = Participant::where('is_attended', true)->where('status', '!=', 'DIBATALKAN')->count();
-        $s1Attended = Participant::session('1')->where('is_attended', true)->where('status', '!=', 'DIBATALKAN')->count();
-        $s2Attended = Participant::session('2')->where('is_attended', true)->where('status', '!=', 'DIBATALKAN')->count();
+        $baseQuery = Participant::where('is_attended', true)->where('status', '!=', 'DIBATALKAN');
+        if ($selectedYear !== 'all') {
+            $baseQuery->forYear($selectedYear);
+        }
 
-        $query = Participant::where('is_attended', true)
-            ->where('status', '!=', 'DIBATALKAN');
+        $totalAttended = (clone $baseQuery)->count();
+        $s1Attended = (clone $baseQuery)->session('1')->count();
+        $s2Attended = (clone $baseQuery)->session('2')->count();
+
+        $query = clone $baseQuery;
 
         if ($sessionFilter && in_array($sessionFilter, ['1', '2'])) {
             $query->where('session', $sessionFilter);

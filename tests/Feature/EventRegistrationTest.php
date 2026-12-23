@@ -1147,4 +1147,84 @@ class EventRegistrationTest extends TestCase
         $adminPdfRes->assertStatus(200);
         $this->assertStringContainsString('application/pdf', (string) $adminPdfRes->headers->get('content-type'));
     }
+
+    public function test_archive_year_isolation_export_and_dynamic_certificate_settings(): void
+    {
+        // Create 2026 archived participant
+        $p2026 = Participant::create([
+            'reg_code' => 'ARC26',
+            'event_year' => '2026',
+            'session' => '1',
+            'student_name' => 'Peserta Arsip 2026',
+            'school_name' => 'SD Negeri 1',
+            'gender' => 'L',
+            'parent_name' => 'Wali 2026',
+            'whatsapp' => '081200002026',
+            'status' => 'UTAMA',
+            'is_attended' => true,
+            'terms_agreement' => true,
+            'waitlist_agreement' => true,
+        ]);
+
+        // Switch active event year to 2027 and customize dynamic certificate/school settings
+        Setting::set('event_year', '2027');
+        Setting::set('event_date', 'Desember 2027');
+        Setting::set('cert_number_format', '401.{code}/CFK/MUHI/{year}');
+        Setting::set('principal_name', 'Dr. Kepala Sekolah Baru');
+        Setting::set('principal_nbm', 'NBM. 123.456');
+
+        // Register a new 2027 participant
+        $this->post(route('register.store'), [
+            'session' => '1',
+            'student_name' => 'Peserta Baru 2027',
+            'school_name' => 'SD Negeri 2',
+            'gender' => 'P',
+            'experience_level' => 'Belum Pernah',
+            'whatsapp' => '081200002027',
+            'terms_agreement' => '1',
+            'waitlist_agreement' => '1',
+        ])->assertRedirect();
+
+        $p2027 = Participant::where('student_name', 'Peserta Baru 2027')->firstOrFail();
+        $this->assertEquals('2027', $p2027->event_year);
+
+        // Dynamic certificate number formatting works for both years
+        $this->assertEquals('401.ARC26/CFK/MUHI/2026', $p2026->formatted_cert_number);
+        $this->assertEquals("401.{$p2027->reg_code}/CFK/MUHI/2027", $p2027->formatted_cert_number);
+
+        // Admin views active 2027 list vs 2026 archive
+        $admin = User::create([
+            'name' => 'Admin Arsip',
+            'email' => 'admin_arsip@test.com',
+            'password' => bcrypt('password123'),
+            'role' => 'admin',
+        ]);
+        $this->actingAs($admin);
+
+        // Active 2027 list shows 2027 only
+        $this->get(route('admin.participants', ['tab' => 'all']))
+            ->assertStatus(200)
+            ->assertSee('Peserta Baru 2027')
+            ->assertDontSee('Peserta Arsip 2026');
+
+        // Archive 2026 view shows 2026 only
+        $this->get(route('admin.participants', ['tab' => 'all', 'year' => '2026']))
+            ->assertStatus(200)
+            ->assertSee('Peserta Arsip 2026')
+            ->assertDontSee('Peserta Baru 2027');
+
+        // Archive CSV export works for 2026
+        $csvRes = $this->get(route('admin.export', ['tab' => 'all', 'year' => '2026']));
+        $csvRes->assertStatus(200);
+        $csvContent = $csvRes->streamedContent();
+        $this->assertStringContainsString('Peserta Arsip 2026', $csvContent);
+        $this->assertStringNotContainsString('Peserta Baru 2027', $csvContent);
+
+        // Certificate preview uses dynamic principal & number settings
+        $this->get(route('certificate.show', 'ARC26'))
+            ->assertStatus(200)
+            ->assertSee('401.ARC26/CFK/MUHI/2026')
+            ->assertSee('Dr. Kepala Sekolah Baru')
+            ->assertSee('NBM. 123.456');
+    }
 }
