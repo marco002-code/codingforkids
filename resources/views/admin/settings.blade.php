@@ -227,42 +227,18 @@
             </div>
         </div>
 
-        <!-- WhatsApp & Kontak -->
-        <div class="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-xs space-y-5">
-            <div class="border-b border-slate-100 pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <div>
-                    <span class="text-xs font-black text-indigo-600 uppercase tracking-widest">KONTAK KOORDINASI</span>
-                    <h3 class="font-extrabold text-slate-900 text-base mt-0.5">Grup WhatsApp Orang Tua &amp; Hotline Panitia</h3>
-                </div>
-                <div class="flex items-center gap-2">
-                    @if(Auth::user()->isPanitia())
-                        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-black bg-slate-100 text-slate-500 border border-slate-200">
-                            🔒 Terkunci (Read Only)
-                        </span>
-                    @endif
-                    <a href="{{ route('admin.settings', ['tab' => 'whatsapp']) }}" class="text-xs font-bold text-emerald-600 hover:text-emerald-700 bg-emerald-50 hover:bg-emerald-100 px-3 py-1.5 rounded-xl border border-emerald-200 flex items-center gap-1 transition-colors self-start sm:self-auto">
-                        <span>💬 Menu Khusus WhatsApp &amp; Hotline &rarr;</span>
-                    </a>
-                </div>
+        <!-- Keep WhatsApp & Contact values (managed solely in Tab Grup & Hotline WhatsApp) -->
+        <input type="hidden" name="whatsapp_group_link" value="{{ $settings['whatsapp_group_link']->value ?? '' }}">
+        <input type="hidden" name="contact_whatsapp" value="{{ $settings['contact_whatsapp']->value ?? '081234567890' }}">
+        <input type="hidden" name="contact_email" value="{{ $settings['contact_email']->value ?? 'panitia@muhijunior.id' }}">
+
+        <div class="bg-emerald-50/70 rounded-2xl p-4 border border-emerald-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="text-xs text-emerald-900">
+                <strong class="font-extrabold">Pengaturan Grup WhatsApp &amp; Hotline Panitia</strong> dikelola terpusat di tab khusus agar tidak duplikat.
             </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div class="sm:col-span-2">
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Link Undangan Grup WhatsApp Koordinasi</label>
-                    <input type="url" name="whatsapp_group_link" value="{{ old('whatsapp_group_link', $settings['whatsapp_group_link']->value ?? '') }}" @disabled(Auth::user()->isPanitia()) placeholder="https://chat.whatsapp.com/..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
-                    <span class="text-[11px] text-slate-400 mt-1 block">Tautan ini otomatis disertakan pada konfirmasi pendaftaran dan E-Ticket siswa.</span>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Nomor WhatsApp Hotline Panitia</label>
-                    <input type="text" name="contact_whatsapp" value="{{ old('contact_whatsapp', $settings['contact_whatsapp']->value ?? '081234567890') }}" @disabled(Auth::user()->isPanitia()) class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
-                </div>
-
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Alamat Email Panitia</label>
-                    <input type="email" name="contact_email" value="{{ old('contact_email', $settings['contact_email']->value ?? 'panitia@muhijunior.id') }}" @disabled(Auth::user()->isPanitia()) class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
-                </div>
-            </div>
+            <a href="{{ route('admin.settings', ['tab' => 'whatsapp']) }}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors shrink-0">
+                <span>💬 Buka Tab Grup &amp; Hotline WA &rarr;</span>
+            </a>
         </div>
         </fieldset>
 
